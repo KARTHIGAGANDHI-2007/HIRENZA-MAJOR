@@ -1,0 +1,4412 @@
+{
+ "subjects": [
+  {
+   "slug": "java",
+   "name": "Java Programming",
+   "icon": "☕",
+   "category": "Programming",
+   "description": "Learn Java from first program to OOP, collections, exceptions, files and JDBC.",
+   "topics": [
+    {
+     "title": "Introduction to Java",
+     "level": "Beginner",
+     "content": "Java is a high-level, object-oriented language. Source code is compiled into bytecode that runs on the Java Virtual Machine (JVM), so the same program runs on Windows, Linux and macOS. Every Java application starts executing from the main method.",
+     "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, CuriousFreaks!\");\n    }\n}",
+     "practice": "Change the program so that it prints your name and your college on two lines."
+    },
+    {
+     "title": "Variables and Data Types",
+     "level": "Beginner",
+     "content": "A variable is a named memory location. Java is statically typed, so every variable has a type. The eight primitive types are byte, short, int, long, float, double, char and boolean. String is a class, not a primitive.",
+     "code": "int age = 20;\ndouble cgpa = 8.5;\nchar grade = 'A';\nboolean placed = false;\nString name = \"Asha\";",
+     "practice": "Declare variables for a student's roll number, name and marks and print them."
+    },
+    {
+     "title": "Operators",
+     "level": "Beginner",
+     "content": "Arithmetic operators are + - * / and %. Relational operators (==, !=, <, >) give a boolean. Logical operators are && (and), || (or) and ! (not). Dividing two ints truncates the result, so 7 / 2 is 3 while 7 % 2 is 1.",
+     "code": "int a = 7, b = 2;\nSystem.out.println(a / b);   // 3\nSystem.out.println(a % b);   // 1\nSystem.out.println(a > b && b > 0); // true",
+     "practice": "Predict the output of 10 / 4, 10 % 4 and 10 / 4.0 before running them."
+    },
+    {
+     "title": "Conditional Statements",
+     "level": "Beginner",
+     "content": "Use if, else if and else to choose between paths. switch compares one value against many cases and needs break to stop falling through (the arrow form in newer Java versions does not fall through). The ternary operator condition ? a : b is a short if-else.",
+     "code": "int marks = 72;\nif (marks >= 75) System.out.println(\"Distinction\");\nelse if (marks >= 40) System.out.println(\"Pass\");\nelse System.out.println(\"Fail\");",
+     "practice": "Read a number and print whether it is positive, negative or zero."
+    },
+    {
+     "title": "Loops",
+     "level": "Beginner",
+     "content": "A loop repeats code. for is used when the count is known, while when it depends on a condition, and do-while runs the body at least once. break leaves the loop and continue skips to the next iteration.",
+     "code": "for (int i = 1; i <= 5; i++) {\n    System.out.println(i * i);\n}",
+     "practice": "Print the multiplication table of a number and the sum of the first n natural numbers."
+    },
+    {
+     "title": "Patterns",
+     "level": "Beginner",
+     "content": "Pattern programs use nested loops: the outer loop controls the rows and the inner loop controls the columns (or spaces) in each row. Work out how the number of items in a row depends on the row number.",
+     "code": "for (int i = 1; i <= 4; i++) {\n    for (int j = 1; j <= i; j++) System.out.print(\"* \");\n    System.out.println();\n}",
+     "practice": "Print a right-angled number triangle and an inverted star triangle."
+    },
+    {
+     "title": "Arrays",
+     "level": "Beginner",
+     "content": "An array stores a fixed number of values of one type. Indexes start at 0 and the last index is length - 1. Accessing an index outside this range throws ArrayIndexOutOfBoundsException.",
+     "code": "int[] marks = {80, 65, 90};\nint sum = 0;\nfor (int m : marks) sum += m;\nSystem.out.println(sum / (double) marks.length);",
+     "practice": "Find the largest element and reverse an array in place."
+    },
+    {
+     "title": "Strings",
+     "level": "Beginner",
+     "content": "Strings are immutable objects. Common methods are length(), charAt(), substring(), indexOf(), toUpperCase() and equals(). Compare contents with equals(), not ==, because == compares references. Use StringBuilder when you modify text repeatedly.",
+     "code": "String s = \"placement\";\nSystem.out.println(s.length() + \" \" + s.charAt(0) + \" \" + s.substring(5));\nSystem.out.println(new StringBuilder(s).reverse());",
+     "practice": "Check whether a string is a palindrome and count its vowels."
+    },
+    {
+     "title": "Methods",
+     "level": "Intermediate",
+     "content": "A method groups statements under a name so they can be reused. It has a return type, a name and parameters. Java passes arguments by value. Method overloading means several methods share a name but differ in their parameter lists.",
+     "code": "static int square(int x) { return x * x; }\nstatic double square(double x) { return x * x; }",
+     "practice": "Write a method that returns the maximum of three numbers."
+    },
+    {
+     "title": "Recursion",
+     "level": "Intermediate",
+     "content": "Recursion is a method calling itself. Every recursive method needs a base case that stops the calls, and each call must move closer to that base case, otherwise a StackOverflowError occurs.",
+     "code": "static long fact(int n) {\n    if (n <= 1) return 1;      // base case\n    return n * fact(n - 1);\n}",
+     "practice": "Write recursive methods for the nth Fibonacci number and the sum of digits."
+    },
+    {
+     "title": "OOP Concepts",
+     "level": "Intermediate",
+     "content": "A class is a blueprint and an object is an instance of it. A constructor initialises an object and this refers to the current object. The four pillars are encapsulation, inheritance, polymorphism and abstraction.",
+     "code": "class Student {\n    String name; int marks;\n    Student(String name, int marks) { this.name = name; this.marks = marks; }\n    void show() { System.out.println(name + \" \" + marks); }\n}",
+     "practice": "Create a BankAccount class with deposit and withdraw methods."
+    },
+    {
+     "title": "Inheritance",
+     "level": "Intermediate",
+     "content": "Inheritance lets a subclass reuse the fields and methods of a superclass using extends. super refers to the parent class. Java allows single inheritance of classes, while a class can implement many interfaces.",
+     "code": "class Animal { void eat() { System.out.println(\"eating\"); } }\nclass Dog extends Animal { void bark() { System.out.println(\"barking\"); } }",
+     "practice": "Create Person and Student classes where Student extends Person."
+    },
+    {
+     "title": "Polymorphism",
+     "level": "Intermediate",
+     "content": "Polymorphism means one interface, many forms. Compile-time polymorphism is method overloading. Run-time polymorphism is method overriding, where the method that runs depends on the actual object type.",
+     "code": "class Shape { double area() { return 0; } }\nclass Circle extends Shape {\n    double r = 2;\n    @Override double area() { return Math.PI * r * r; }\n}",
+     "practice": "Override area() in Rectangle and Circle and call it through a Shape reference."
+    },
+    {
+     "title": "Abstraction",
+     "level": "Intermediate",
+     "content": "Abstraction hides implementation details and shows only essential behaviour. An abstract class can have both abstract and concrete methods and cannot be instantiated. An interface declares behaviour that implementing classes must provide.",
+     "code": "interface Payment { void pay(double amount); }\nclass Upi implements Payment {\n    public void pay(double amount) { System.out.println(\"Paid \" + amount); }\n}",
+     "practice": "Design a Vehicle abstract class with Car and Bike subclasses."
+    },
+    {
+     "title": "Encapsulation",
+     "level": "Intermediate",
+     "content": "Encapsulation binds data and the methods that use it, and hides the data with private fields. Public getters and setters give controlled access, which allows validation.",
+     "code": "class Account {\n    private double balance;\n    public double getBalance() { return balance; }\n    public void deposit(double amt) { if (amt > 0) balance += amt; }\n}",
+     "practice": "Make a Student class that rejects negative marks in its setter."
+    },
+    {
+     "title": "Exception Handling",
+     "level": "Intermediate",
+     "content": "An exception is an event that disrupts normal flow. Use try to wrap risky code, catch to handle it and finally for cleanup that always runs. Checked exceptions must be handled or declared with throws, while unchecked exceptions (RuntimeException subclasses) need not be.",
+     "code": "try {\n    int r = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"Cannot divide by zero\");\n} finally {\n    System.out.println(\"done\");\n}",
+     "practice": "Create a custom exception InvalidAgeException and throw it when age is below 18."
+    },
+    {
+     "title": "Collections",
+     "level": "Intermediate",
+     "content": "The Collections Framework provides ready-made data structures. ArrayList is a resizable array, LinkedList a doubly linked list, HashSet stores unique elements and HashMap stores key-value pairs. Generics such as List<String> make collections type-safe.",
+     "code": "List<String> names = new ArrayList<>();\nnames.add(\"Asha\"); names.add(\"Ravi\");\nMap<String, Integer> marks = new HashMap<>();\nmarks.put(\"Asha\", 90);",
+     "practice": "Count the frequency of each word in a sentence using a HashMap."
+    },
+    {
+     "title": "File Handling",
+     "level": "Advanced",
+     "content": "Java reads and writes files through java.io and java.nio.file. Wrap readers and writers in try-with-resources so they are closed automatically. Note: the online Coding Playground blocks file access for safety, so practise this topic in your own IDE.",
+     "code": "try (BufferedReader br = new BufferedReader(new FileReader(\"data.txt\"))) {\n    String line;\n    while ((line = br.readLine()) != null) System.out.println(line);\n} catch (IOException e) { e.printStackTrace(); }",
+     "practice": "Write a program that copies one text file into another."
+    },
+    {
+     "title": "JDBC",
+     "level": "Advanced",
+     "content": "JDBC (Java Database Connectivity) connects Java programs to relational databases. Steps: add the driver, open a Connection, create a PreparedStatement, execute it and read the ResultSet. PreparedStatement prevents SQL injection because values are sent as parameters.",
+     "code": "try (Connection c = DriverManager.getConnection(url, user, pass);\n     PreparedStatement ps = c.prepareStatement(\"SELECT name FROM students WHERE id = ?\")) {\n    ps.setInt(1, 101);\n    ResultSet rs = ps.executeQuery();\n    while (rs.next()) System.out.println(rs.getString(\"name\"));\n}",
+     "practice": "Build a console app that inserts and lists students in MySQL."
+    },
+    {
+     "title": "Java Interview Questions",
+     "level": "Intermediate",
+     "content": "JDK is the development kit (compiler and tools), JRE is the runtime environment and JVM executes bytecode. == compares references for objects while equals() compares contents. String literals live in the string pool. An abstract class can hold state and constructors; an interface defines a contract and supports multiple implementation. ArrayList is backed by an array (fast random access); LinkedList is a linked list (fast insertion at the ends). HashMap stores entries in buckets chosen by the key's hashCode(), so equal keys must have equal hash codes.",
+     "code": null,
+     "practice": "Explain the difference between final, finally and finalize."
+    },
+    {
+     "title": "Java Coding Problems",
+     "level": "Advanced",
+     "content": "Practise these classics in the Coding Playground: reverse a string, palindrome check, Fibonacci series, prime check, largest and second largest element, anagram check, frequency of characters, remove duplicates from an array, and matrix transpose. Aim to explain the time complexity of each solution.",
+     "code": null,
+     "practice": "Solve the problems listed in the Coding Playground and note the time complexity of each."
+    }
+   ]
+  },
+  {
+   "slug": "python",
+   "name": "Python Programming",
+   "icon": "🐍",
+   "category": "Programming",
+   "description": "Python from basics to functions, data structures and object-oriented programming.",
+   "topics": [
+    {
+     "title": "Introduction to Python",
+     "level": "Beginner",
+     "content": "Python is an interpreted, dynamically typed language known for readable syntax. Blocks are defined by indentation, not braces. You can run code in a file or in the interactive shell.",
+     "code": "print(\"Hello, CuriousFreaks!\")",
+     "practice": "Print your name and age using one print statement."
+    },
+    {
+     "title": "Variables and Data Types",
+     "level": "Beginner",
+     "content": "Python variables need no type declaration. Common types are int, float, str, bool, list, tuple, set and dict. Use type() to check a value's type.",
+     "code": "x = 10\nname = \"Asha\"\nprint(type(x), type(name))",
+     "practice": "Swap two variables without a third variable."
+    },
+    {
+     "title": "Operators and Input",
+     "level": "Beginner",
+     "content": "Besides + - * / and %, Python has // for floor division and ** for power. input() always returns a string, so convert with int() or float().",
+     "code": "a = int(input())\nprint(a // 2, a % 2, a ** 2)",
+     "practice": "Read two numbers and print their sum, difference and product."
+    },
+    {
+     "title": "Conditional Statements",
+     "level": "Beginner",
+     "content": "Use if, elif and else. Conditions end with a colon and the body is indented. and, or and not combine conditions.",
+     "code": "n = int(input())\nif n % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")",
+     "practice": "Find the largest of three numbers."
+    },
+    {
+     "title": "Loops",
+     "level": "Beginner",
+     "content": "for iterates over a sequence such as range(), a list or a string. while repeats as long as a condition is true. break and continue work as in other languages.",
+     "code": "for i in range(1, 6):\n    print(i * i)",
+     "practice": "Print the factors of a number."
+    },
+    {
+     "title": "Lists, Tuples and Sets",
+     "level": "Intermediate",
+     "content": "A list is an ordered, mutable collection. A tuple is ordered and immutable. A set holds unique, unordered items. Lists support slicing, append(), pop() and sort().",
+     "code": "nums = [4, 1, 3]\nnums.append(2); nums.sort()\nprint(nums, nums[1:3], set([1, 1, 2]))",
+     "practice": "Remove duplicates from a list while keeping the order."
+    },
+    {
+     "title": "Dictionaries",
+     "level": "Intermediate",
+     "content": "A dictionary stores key-value pairs with fast lookup by key. Use get() to avoid KeyError and items() to loop over pairs.",
+     "code": "marks = {\"Asha\": 90, \"Ravi\": 75}\nfor name, m in marks.items():\n    print(name, m)",
+     "practice": "Count how many times each character appears in a string."
+    },
+    {
+     "title": "Functions",
+     "level": "Intermediate",
+     "content": "Functions are defined with def. They can have default arguments, keyword arguments and return multiple values. A lambda is a small anonymous function.",
+     "code": "def area(r, pi=3.14159):\n    return pi * r * r\nprint(area(2))",
+     "practice": "Write a function that checks whether a number is prime."
+    },
+    {
+     "title": "Strings",
+     "level": "Intermediate",
+     "content": "Strings are immutable sequences. Useful methods include upper(), lower(), strip(), split(), join(), replace() and find(). f-strings format values inside text.",
+     "code": "s = \"  placement  \"\nprint(s.strip().title(), f\"length={len(s.strip())}\")",
+     "practice": "Reverse the words of a sentence."
+    },
+    {
+     "title": "Object-Oriented Programming",
+     "level": "Intermediate",
+     "content": "Python supports classes, objects, inheritance and polymorphism. __init__ is the constructor and self refers to the current object.",
+     "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n    def hello(self):\n        return \"Hi \" + self.name",
+     "practice": "Create a BankAccount class with deposit and withdraw."
+    },
+    {
+     "title": "Exception Handling",
+     "level": "Intermediate",
+     "content": "Use try, except, else and finally. Catch specific exceptions such as ValueError or ZeroDivisionError instead of a bare except.",
+     "code": "try:\n    n = int(input())\nexcept ValueError:\n    print(\"Enter a number\")",
+     "practice": "Handle division by zero in a calculator."
+    },
+    {
+     "title": "File Handling",
+     "level": "Advanced",
+     "content": "open() with the with statement closes the file automatically. Modes include r (read), w (write, overwrites), a (append). Note: the online playground blocks file access, so practise locally.",
+     "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"hello\")",
+     "practice": "Count the words in a text file."
+    }
+   ]
+  },
+  {
+   "slug": "c-programming",
+   "name": "C Programming",
+   "icon": "🔧",
+   "category": "Programming",
+   "description": "Foundations of programming with C: control flow, arrays, pointers and memory.",
+   "topics": [
+    {
+     "title": "Introduction to C",
+     "level": "Beginner",
+     "content": "C is a procedural language close to the hardware and the base of many systems. A program begins at main(). Source code is compiled to machine code before running.",
+     "code": "#include <stdio.h>\nint main() {\n    printf(\"Hello, CuriousFreaks!\\n\");\n    return 0;\n}",
+     "practice": "Print a three line address using printf."
+    },
+    {
+     "title": "Variables and Data Types",
+     "level": "Beginner",
+     "content": "Basic types are int, float, double and char. Format specifiers such as %d, %f, %c and %s are used with printf and scanf. scanf needs the address of the variable, for example &x.",
+     "code": "int x; float y;\nscanf(\"%d %f\", &x, &y);\nprintf(\"%d %.2f\\n\", x, y);",
+     "practice": "Read two numbers and print their average."
+    },
+    {
+     "title": "Operators",
+     "level": "Beginner",
+     "content": "C has arithmetic, relational, logical, bitwise and assignment operators. Integer division truncates and % gives the remainder. Bitwise operators (&, |, ^, <<, >>) work on individual bits.",
+     "code": "printf(\"%d %d\", 9 / 2, 9 % 2);",
+     "practice": "Check whether a number is a power of two using bitwise AND."
+    },
+    {
+     "title": "Control Statements",
+     "level": "Beginner",
+     "content": "Use if, else if, else and switch for decisions. Each switch case should end with break.",
+     "code": "if (n % 2 == 0) printf(\"Even\"); else printf(\"Odd\");",
+     "practice": "Print the grade for a mark using if-else ladder."
+    },
+    {
+     "title": "Loops",
+     "level": "Beginner",
+     "content": "for, while and do-while repeat statements. Take care that the loop condition eventually becomes false.",
+     "code": "for (int i = 1; i <= 5; i++) printf(\"%d \", i);",
+     "practice": "Print the Fibonacci series up to n terms."
+    },
+    {
+     "title": "Arrays",
+     "level": "Intermediate",
+     "content": "An array is a block of contiguous elements of the same type. C does not check bounds, so writing outside the array causes undefined behaviour.",
+     "code": "int a[5] = {1, 2, 3, 4, 5};\nint sum = 0;\nfor (int i = 0; i < 5; i++) sum += a[i];",
+     "practice": "Find the second largest element of an array."
+    },
+    {
+     "title": "Functions",
+     "level": "Intermediate",
+     "content": "Functions split a program into reusable parts. C passes arguments by value; to modify the caller's variable pass its address.",
+     "code": "int square(int x) { return x * x; }",
+     "practice": "Write a function to swap two numbers using pointers."
+    },
+    {
+     "title": "Pointers",
+     "level": "Intermediate",
+     "content": "A pointer stores the address of another variable. & gives an address and * dereferences it. Pointers allow call by reference, dynamic arrays and efficient data structures.",
+     "code": "int x = 10; int *p = &x;\n*p = 20;   // x is now 20",
+     "practice": "Print the elements of an array using pointer arithmetic."
+    },
+    {
+     "title": "Strings",
+     "level": "Intermediate",
+     "content": "A C string is a char array ending with the null character '\\0'. string.h provides strlen, strcpy, strcmp and strcat.",
+     "code": "char s[] = \"CF\";\nprintf(\"%zu\", strlen(s));",
+     "practice": "Write your own strlen function."
+    },
+    {
+     "title": "Structures and Dynamic Memory",
+     "level": "Advanced",
+     "content": "A struct groups different types under one name. malloc() allocates heap memory and free() releases it. Forgetting free() causes memory leaks.",
+     "code": "int *a = malloc(5 * sizeof(int));\nif (a != NULL) { a[0] = 1; free(a); }",
+     "practice": "Create an array of student structures and sort by marks."
+    }
+   ]
+  },
+  {
+   "slug": "cpp",
+   "name": "C++ Programming",
+   "icon": "⚙️",
+   "category": "Programming",
+   "description": "C++ with classes, references, STL containers and templates.",
+   "topics": [
+    {
+     "title": "Introduction to C++",
+     "level": "Beginner",
+     "content": "C++ extends C with object-oriented and generic programming. It is widely used in competitive programming because of the Standard Template Library (STL).",
+     "code": "#include <iostream>\nusing namespace std;\nint main() { cout << \"Hello, CuriousFreaks!\"; return 0; }",
+     "practice": "Print your name using cout."
+    },
+    {
+     "title": "Input and Output",
+     "level": "Beginner",
+     "content": "cin reads input and cout prints output. The operators >> and << chain values. endl or '\\n' ends a line.",
+     "code": "int a, b; cin >> a >> b;\ncout << a + b << \"\\n\";",
+     "practice": "Read three numbers and print the largest."
+    },
+    {
+     "title": "References and Pointers",
+     "level": "Intermediate",
+     "content": "A reference is an alias for an existing variable and must be initialised. Passing by reference avoids copying and lets a function change the caller's variable.",
+     "code": "void inc(int &x) { x++; }",
+     "practice": "Write swap using references."
+    },
+    {
+     "title": "Classes and Objects",
+     "level": "Intermediate",
+     "content": "A class bundles data members and member functions. Access specifiers are public, private and protected.",
+     "code": "class Student {\n  string name;\npublic:\n  Student(string n) : name(n) {}\n  void show() { cout << name; }\n};",
+     "practice": "Create a Rectangle class with area and perimeter."
+    },
+    {
+     "title": "Constructors and Destructors",
+     "level": "Intermediate",
+     "content": "A constructor runs when an object is created and a destructor (~ClassName) when it is destroyed. A destructor is the place to release resources.",
+     "code": "~Student() { cout << \"object destroyed\"; }",
+     "practice": "Print a message in the constructor and destructor and observe the order."
+    },
+    {
+     "title": "Inheritance",
+     "level": "Intermediate",
+     "content": "A derived class reuses a base class using a colon, for example class B : public A. C++ supports multiple inheritance.",
+     "code": "class Dog : public Animal { };",
+     "practice": "Model Shape, Circle and Rectangle classes."
+    },
+    {
+     "title": "Polymorphism and Virtual Functions",
+     "level": "Advanced",
+     "content": "A virtual function lets the call be resolved at run time using the object's real type. Use virtual destructors in base classes that are deleted through a base pointer.",
+     "code": "struct Shape { virtual double area() { return 0; } };",
+     "practice": "Store different shapes in a vector of Shape pointers and print their areas."
+    },
+    {
+     "title": "STL Containers",
+     "level": "Intermediate",
+     "content": "The STL offers vector, list, set, map, stack and queue plus algorithms such as sort and find. vector is a resizable array and map stores sorted key-value pairs.",
+     "code": "vector<int> v = {3, 1, 2};\nsort(v.begin(), v.end());",
+     "practice": "Use a map to count word frequencies."
+    },
+    {
+     "title": "Templates",
+     "level": "Advanced",
+     "content": "Templates let one function or class work with many types. The compiler generates the code for each type used.",
+     "code": "template <typename T> T maxOf(T a, T b) { return a > b ? a : b; }",
+     "practice": "Write a generic swap function."
+    }
+   ]
+  },
+  {
+   "slug": "dsa",
+   "name": "Data Structures and Algorithms",
+   "icon": "🧠",
+   "category": "Programming",
+   "description": "Core data structures and algorithms with complexity, for coding rounds and interviews.",
+   "topics": [
+    {
+     "title": "Arrays",
+     "level": "Beginner",
+     "content": "An array stores elements in contiguous memory, so access by index is O(1). Insertion or deletion in the middle is O(n) because elements shift. Common techniques are two pointers, prefix sums and the sliding window.",
+     "code": "int max = a[0];\nfor (int x : a) if (x > max) max = x;",
+     "practice": "Move all zeros to the end of an array while keeping the order of other elements."
+    },
+    {
+     "title": "Strings",
+     "level": "Beginner",
+     "content": "Strings are sequences of characters. Frequent interview tasks are palindromes, anagrams, character frequency and substring search. A frequency array of size 26 solves many lowercase-letter problems in O(n).",
+     "code": null,
+     "practice": "Check whether two strings are anagrams in O(n)."
+    },
+    {
+     "title": "Linked Lists",
+     "level": "Intermediate",
+     "content": "A linked list stores nodes that point to the next node. Insertion at the head is O(1) but access by position is O(n). Typical problems: reverse a list, detect a cycle with slow and fast pointers, and find the middle node.",
+     "code": "class Node { int data; Node next; Node(int d) { data = d; } }",
+     "practice": "Reverse a singly linked list iteratively."
+    },
+    {
+     "title": "Stacks",
+     "level": "Intermediate",
+     "content": "A stack is last-in first-out (LIFO) with push, pop and peek in O(1). Uses include balanced parentheses checking, undo operations and evaluating expressions.",
+     "code": null,
+     "practice": "Check whether a string of brackets is balanced."
+    },
+    {
+     "title": "Queues",
+     "level": "Intermediate",
+     "content": "A queue is first-in first-out (FIFO) with enqueue and dequeue in O(1). Variants are circular queue, deque and priority queue. Queues drive breadth-first search and scheduling.",
+     "code": null,
+     "practice": "Implement a queue using two stacks."
+    },
+    {
+     "title": "Searching",
+     "level": "Beginner",
+     "content": "Linear search checks each element in O(n). Binary search works on sorted data and halves the range each step, giving O(log n).",
+     "code": "int lo = 0, hi = n - 1;\nwhile (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == key) return mid;\n    if (a[mid] < key) lo = mid + 1; else hi = mid - 1;\n}",
+     "practice": "Find the first and last position of a key in a sorted array."
+    },
+    {
+     "title": "Sorting",
+     "level": "Intermediate",
+     "content": "Bubble, selection and insertion sort take O(n^2) in the worst case. Merge sort is O(n log n) always and needs extra space. Quick sort is O(n log n) on average and O(n^2) in the worst case. Know which sorts are stable (merge, insertion, bubble).",
+     "code": null,
+     "practice": "Sort an array of 0s, 1s and 2s in one pass."
+    },
+    {
+     "title": "Recursion and Backtracking",
+     "level": "Intermediate",
+     "content": "Recursion solves a problem through smaller copies of itself. Backtracking tries choices and undoes them when they fail, as in generating subsets, permutations and the N-Queens puzzle.",
+     "code": null,
+     "practice": "Generate all subsets of an array."
+    },
+    {
+     "title": "Trees",
+     "level": "Advanced",
+     "content": "A tree is a hierarchy of nodes. In a binary tree each node has at most two children. Traversals are inorder, preorder, postorder (depth-first) and level order (breadth-first). A binary search tree keeps smaller values on the left, so search is O(h), where h is the height.",
+     "code": null,
+     "practice": "Find the height of a binary tree and check whether it is a BST."
+    },
+    {
+     "title": "Graphs",
+     "level": "Advanced",
+     "content": "A graph has vertices and edges and is stored as an adjacency list or matrix. Breadth-first search (BFS) uses a queue and finds shortest paths in unweighted graphs. Depth-first search (DFS) uses recursion or a stack. Both run in O(V + E) with an adjacency list.",
+     "code": null,
+     "practice": "Count the connected components of a graph."
+    },
+    {
+     "title": "Hashing",
+     "level": "Intermediate",
+     "content": "A hash table maps keys to buckets using a hash function, giving average O(1) insert, delete and lookup. Collisions are handled by chaining or open addressing. HashMap and HashSet are the usual tools for frequency counting and two-sum style problems.",
+     "code": null,
+     "practice": "Find two numbers in an array whose sum equals a target."
+    },
+    {
+     "title": "Dynamic Programming",
+     "level": "Advanced",
+     "content": "Dynamic programming solves overlapping subproblems once and stores results (memoization or tabulation). Identify the state, the transition and the base case. Classic problems: Fibonacci, climbing stairs, 0/1 knapsack, longest common subsequence and coin change.",
+     "code": "int[] dp = new int[n + 1];\ndp[0] = 1; dp[1] = 1;\nfor (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];",
+     "practice": "Find the minimum number of coins needed to make a given amount."
+    }
+   ]
+  },
+  {
+   "slug": "aptitude",
+   "name": "Quantitative Aptitude",
+   "icon": "🔢",
+   "category": "Aptitude",
+   "description": "Formulas, shortcuts and practice for the quantitative section of placement tests.",
+   "topics": [
+    {
+     "title": "Number System",
+     "level": "Beginner",
+     "content": "Know divisibility rules: by 3 if the digit sum is divisible by 3, by 9 likewise with 9, by 4 if the last two digits are, by 11 if the difference between the sums of alternate digits is 0 or a multiple of 11. For two numbers, HCF x LCM = product of the numbers. A prime has exactly two factors.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Percentages",
+     "level": "Beginner",
+     "content": "x% of y = (x x y) / 100. If a value rises by a% and then falls by b%, the net change is a - b - (ab / 100) percent. Percentage change = (change / original) x 100.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Profit and Loss",
+     "level": "Beginner",
+     "content": "Profit = SP - CP and Loss = CP - SP. Profit% = (Profit / CP) x 100. SP = CP x (100 + Profit%) / 100. Discount is given on the marked price: SP = MP x (100 - Discount%) / 100.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Simple Interest",
+     "level": "Beginner",
+     "content": "SI = (P x R x T) / 100 where P is principal, R the rate per year and T the time in years. Amount = P + SI. Interest is the same every year.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Compound Interest",
+     "level": "Intermediate",
+     "content": "Amount A = P (1 + R/100)^T when compounded yearly, and CI = A - P. For half-yearly compounding use rate R/2 and time 2T. For 2 years, CI - SI = P (R/100)^2.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Ratio and Proportion",
+     "level": "Beginner",
+     "content": "If a : b = c : d then a x d = b x c. To divide an amount in the ratio a : b, the shares are a/(a+b) and b/(a+b) of it. In partnerships, profit is shared in the ratio of (investment x time).",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Average",
+     "level": "Beginner",
+     "content": "Average = sum of values / number of values. If a car travels equal distances at speeds x and y, the average speed is 2xy / (x + y), not (x + y) / 2.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Time and Work",
+     "level": "Intermediate",
+     "content": "If A does a job in a days, A's one-day work is 1/a. A and B together take ab / (a + b) days. Wages are shared in the ratio of work done. Total work can be taken as the LCM of the given days to simplify.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Pipes and Cisterns",
+     "level": "Intermediate",
+     "content": "An inlet pipe fills a tank (positive work) and an outlet empties it (negative work). If an inlet fills in a hours and an outlet empties in b hours (b > a), both together fill the tank in ab / (b - a) hours.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Speed, Time and Distance",
+     "level": "Beginner",
+     "content": "Distance = Speed x Time. To convert km/h to m/s multiply by 5/18, and m/s to km/h by 18/5. Relative speed is the sum of speeds for opposite directions and the difference for the same direction.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Problems on Trains",
+     "level": "Intermediate",
+     "content": "A train of length L crossing a pole covers L. Crossing a platform of length P covers L + P. Two trains moving in opposite directions cross in (L1 + L2) / (S1 + S2); in the same direction in (L1 + L2) / (S1 - S2).",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Probability",
+     "level": "Intermediate",
+     "content": "Probability = favourable outcomes / total outcomes, always between 0 and 1. A die has 6 outcomes, a coin 2 and a deck 52 cards. P(not A) = 1 - P(A). For independent events P(A and B) = P(A) x P(B).",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Permutation and Combination",
+     "level": "Advanced",
+     "content": "n! = n x (n-1) x ... x 1. Permutations (order matters): nPr = n! / (n-r)!. Combinations (order does not matter): nCr = n! / (r! (n-r)!). Arrangements of n items with repeats: n! / (p! q! ...).",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Mixtures and Alligation",
+     "level": "Advanced",
+     "content": "Alligation: (quantity of cheaper) / (quantity of dearer) = (dearer price - mean price) / (mean price - cheaper price). It finds the ratio in which two ingredients must be mixed to get a given mean price.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Ages",
+     "level": "Intermediate",
+     "content": "Assume the present age as a variable (x), write the given statements as equations and solve. Remember that after t years every person's age increases by t, so the difference between two ages never changes.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Data Interpretation",
+     "level": "Advanced",
+     "content": "Data interpretation uses tables, bar graphs, line graphs and pie charts. Read the title, units and scale first. Practise percentage change, ratio and average calculations, and approximate to speed up.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "logical-reasoning",
+   "name": "Logical Reasoning",
+   "icon": "🧩",
+   "category": "Aptitude",
+   "description": "Series, coding, relations, directions, puzzles and other reasoning patterns.",
+   "topics": [
+    {
+     "title": "Number Series",
+     "level": "Beginner",
+     "content": "Find the rule: constant difference (arithmetic), constant ratio (geometric), squares or cubes, or differences that themselves form a pattern. Check the differences of differences if the pattern is not obvious.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Alphabet Series",
+     "level": "Beginner",
+     "content": "Write positions A=1 to Z=26. The opposite letter of a letter at position n is at 27 - n. Look for fixed jumps, alternating jumps and reversed order.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Coding and Decoding",
+     "level": "Beginner",
+     "content": "Letters are replaced by other letters, numbers or symbols following a fixed rule, such as shifting by a constant or using the opposite letter. Find the rule from the example and apply it to the question.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Blood Relations",
+     "level": "Intermediate",
+     "content": "Draw a family tree. Use symbols for gender and generation and read statements step by step, starting from the person you know most about. Remember that a mother's brother is a maternal uncle.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Directions",
+     "level": "Beginner",
+     "content": "Draw the path on paper using North, South, East and West. For the final distance from the start use the Pythagoras theorem when the path ends diagonally. Left and right turns depend on the direction you are facing.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Seating Arrangements",
+     "level": "Advanced",
+     "content": "Sketch the row or circle and place fixed information first. In a circle facing the centre, your left is the clockwise direction; facing outward it reverses. Use elimination for the remaining positions.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Syllogisms",
+     "level": "Intermediate",
+     "content": "Draw Venn diagrams for each statement (All, Some, No). A conclusion follows only if it is true in every possible diagram. Remember that \"Some A are B\" and \"Some A are not B\" are different statements.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Puzzles",
+     "level": "Advanced",
+     "content": "Build a table of persons against attributes and fill it using definite clues first. Cross out impossible combinations. Work with one clue at a time and re-read after each deduction.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Clocks",
+     "level": "Intermediate",
+     "content": "The angle between the hands at H hours M minutes is |30H - 5.5M| degrees (take 360 minus this if it exceeds 180). The hands overlap 11 times in 12 hours and are opposite 11 times in 12 hours.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Calendars",
+     "level": "Intermediate",
+     "content": "An ordinary year has 1 odd day and a leap year has 2. A century year is a leap year only if divisible by 400. To find a day of the week, count the odd days from a reference date and take the remainder after dividing by 7.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "verbal-ability",
+   "name": "Verbal Ability",
+   "icon": "📖",
+   "category": "Aptitude",
+   "description": "Grammar, vocabulary, comprehension and sentence skills for the English section.",
+   "topics": [
+    {
+     "title": "Grammar",
+     "level": "Beginner",
+     "content": "Master subject-verb agreement, tenses, articles, prepositions and pronouns. A singular subject takes a singular verb (\"The team is ready\") and \"each\", \"every\" and \"neither\" take singular verbs.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Vocabulary",
+     "level": "Beginner",
+     "content": "Learn words in context rather than from long lists. Read daily, note new words with a sentence, and revise using word roots, prefixes and suffixes.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Synonyms",
+     "level": "Beginner",
+     "content": "A synonym has a similar meaning. Guess the meaning from the context of the sentence and eliminate options that do not fit its tone (positive or negative).",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Antonyms",
+     "level": "Beginner",
+     "content": "An antonym has the opposite meaning. Find the meaning of the given word first, then pick the option that is exactly opposite and not merely different.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Sentence Correction",
+     "level": "Intermediate",
+     "content": "Check the sentence for errors in tense, agreement, parallel structure and word choice. Choose the option that corrects the error without changing the meaning.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Reading Comprehension",
+     "level": "Intermediate",
+     "content": "Read the questions first, then the passage. Identify the main idea of each paragraph and answer from the passage, not from outside knowledge. Beware of extreme words such as always and never.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Para Jumbles",
+     "level": "Intermediate",
+     "content": "Find the opening sentence that introduces the topic, then link sentences using pronouns, connectors and chronology. Look for mandatory pairs that must stay together.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Error Detection",
+     "level": "Intermediate",
+     "content": "Read each part of the sentence and look for common errors: subject-verb agreement, wrong preposition, tense mismatch, misuse of articles and comparatives.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "sql-dbms",
+   "name": "SQL and DBMS",
+   "icon": "🗄️",
+   "category": "Core CS",
+   "description": "Relational databases, SQL commands, joins, normalization and transactions.",
+   "topics": [
+    {
+     "title": "SQL Basics",
+     "level": "Beginner",
+     "content": "SQL (Structured Query Language) is used to create, read, update and delete data in relational databases made of tables with rows and columns. A DBMS such as MySQL manages storage, security and concurrent access.",
+     "code": "SELECT 'Hello, SQL';",
+     "practice": "Create a students table with id, name and marks."
+    },
+    {
+     "title": "DDL - Data Definition Language",
+     "level": "Beginner",
+     "content": "DDL defines structure: CREATE, ALTER, DROP and TRUNCATE. DROP removes the table itself, while TRUNCATE removes all rows but keeps the table.",
+     "code": "CREATE TABLE students (id INT PRIMARY KEY, name VARCHAR(50), marks INT);\nALTER TABLE students ADD email VARCHAR(100);",
+     "practice": "Add a column and then drop it."
+    },
+    {
+     "title": "DML - Data Manipulation Language",
+     "level": "Beginner",
+     "content": "DML changes data: INSERT, UPDATE and DELETE. Always use a WHERE clause with UPDATE and DELETE, otherwise every row is affected.",
+     "code": "INSERT INTO students VALUES (1, 'Asha', 90);\nUPDATE students SET marks = 95 WHERE id = 1;\nDELETE FROM students WHERE id = 1;",
+     "practice": "Insert five rows and update the marks of one student."
+    },
+    {
+     "title": "DCL - Data Control Language",
+     "level": "Intermediate",
+     "content": "DCL controls access: GRANT gives privileges and REVOKE removes them.",
+     "code": "GRANT SELECT ON students TO 'reader'@'localhost';\nREVOKE SELECT ON students FROM 'reader'@'localhost';",
+     "practice": null
+    },
+    {
+     "title": "TCL - Transaction Control Language",
+     "level": "Intermediate",
+     "content": "TCL manages transactions: COMMIT saves changes, ROLLBACK undoes them and SAVEPOINT marks a point to roll back to.",
+     "code": "START TRANSACTION;\nUPDATE accounts SET balance = balance - 500 WHERE id = 1;\nROLLBACK;",
+     "practice": null
+    },
+    {
+     "title": "SELECT",
+     "level": "Beginner",
+     "content": "SELECT reads data. Choose columns, use DISTINCT to remove duplicates and aliases with AS. SELECT * returns all columns, which is fine for learning but avoid it in real applications.",
+     "code": "SELECT name, marks FROM students;",
+     "practice": "List the distinct marks in the table."
+    },
+    {
+     "title": "WHERE",
+     "level": "Beginner",
+     "content": "WHERE filters rows using =, <>, <, >, BETWEEN, IN, LIKE and IS NULL, combined with AND, OR and NOT.",
+     "code": "SELECT * FROM students WHERE marks >= 60 AND name LIKE 'A%';",
+     "practice": "Find students whose name ends with 'a'."
+    },
+    {
+     "title": "GROUP BY and HAVING",
+     "level": "Intermediate",
+     "content": "GROUP BY groups rows so aggregate functions (COUNT, SUM, AVG, MIN, MAX) work per group. HAVING filters groups after aggregation, while WHERE filters rows before it.",
+     "code": "SELECT dept, AVG(marks) FROM students GROUP BY dept HAVING AVG(marks) > 60;",
+     "practice": "Count students in each department."
+    },
+    {
+     "title": "ORDER BY",
+     "level": "Beginner",
+     "content": "ORDER BY sorts results ascending (default) or DESC. LIMIT restricts the number of rows.",
+     "code": "SELECT name, marks FROM students ORDER BY marks DESC LIMIT 3;",
+     "practice": "Find the top 3 scorers."
+    },
+    {
+     "title": "Joins",
+     "level": "Intermediate",
+     "content": "A join combines rows from tables. INNER JOIN returns matching rows only. LEFT JOIN keeps all rows from the left table and fills NULL where nothing matches. RIGHT JOIN is the mirror image. A self join joins a table to itself.",
+     "code": "SELECT s.name, d.dept_name FROM students s JOIN departments d ON s.dept_id = d.id;",
+     "practice": "List departments that have no students."
+    },
+    {
+     "title": "Subqueries",
+     "level": "Intermediate",
+     "content": "A subquery is a query inside another query. It can return a single value, a list (used with IN) or a table. A correlated subquery refers to the outer query and runs per row.",
+     "code": "SELECT name FROM students WHERE marks > (SELECT AVG(marks) FROM students);",
+     "practice": "Find the second highest mark using a subquery."
+    },
+    {
+     "title": "Constraints",
+     "level": "Intermediate",
+     "content": "Constraints enforce data rules: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK and DEFAULT. A foreign key keeps references between tables valid.",
+     "code": "CREATE TABLE marks (id INT PRIMARY KEY, student_id INT, FOREIGN KEY (student_id) REFERENCES students(id));",
+     "practice": null
+    },
+    {
+     "title": "Normalization",
+     "level": "Advanced",
+     "content": "Normalization removes redundancy. 1NF: atomic values. 2NF: 1NF and no partial dependency on part of a composite key. 3NF: 2NF and no transitive dependency. BCNF: every determinant is a candidate key.",
+     "code": null,
+     "practice": "Normalize a table that stores student, course and instructor details together."
+    },
+    {
+     "title": "Keys",
+     "level": "Intermediate",
+     "content": "A super key identifies rows uniquely. A candidate key is a minimal super key. The primary key is the chosen candidate key and cannot be NULL. A foreign key references a primary key in another table. A composite key uses more than one column.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Transactions",
+     "level": "Advanced",
+     "content": "A transaction is a unit of work that follows ACID: Atomicity (all or nothing), Consistency (rules stay valid), Isolation (transactions do not disturb each other) and Durability (committed data survives failures).",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "SQL Interview Questions",
+     "level": "Intermediate",
+     "content": "Typical questions: difference between DELETE, TRUNCATE and DROP; WHERE vs HAVING; INNER vs LEFT join; primary key vs unique key; what is an index and its trade-off (faster reads, slower writes); find the nth highest salary; find duplicate rows with GROUP BY and HAVING COUNT(*) > 1.",
+     "code": null,
+     "practice": "Write a query to find duplicate emails in a users table."
+    }
+   ]
+  },
+  {
+   "slug": "operating-systems",
+   "name": "Operating Systems",
+   "icon": "💽",
+   "category": "Core CS",
+   "description": "Processes, scheduling, synchronization, deadlocks and memory management.",
+   "topics": [
+    {
+     "title": "Introduction to Operating Systems",
+     "level": "Beginner",
+     "content": "An operating system manages hardware and provides services to programs. Main functions are process management, memory management, file management, device management and security. Examples are Windows, Linux and Android.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Processes and Threads",
+     "level": "Beginner",
+     "content": "A process is a program in execution with its own memory. A thread is a lightweight unit inside a process and shares its memory. Process states are new, ready, running, waiting and terminated.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "CPU Scheduling",
+     "level": "Intermediate",
+     "content": "Scheduling decides which ready process runs next. FCFS is simple but can cause the convoy effect. SJF gives minimum average waiting time but needs burst times. Round Robin gives each process a time quantum and suits time-sharing. Priority scheduling can starve low priority processes, which aging solves.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Process Synchronization",
+     "level": "Advanced",
+     "content": "When processes share data, a race condition can occur. The critical section must be accessed by one process at a time. Tools are mutex locks and semaphores. Classic problems: producer-consumer, readers-writers and dining philosophers.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Deadlocks",
+     "level": "Advanced",
+     "content": "A deadlock needs four conditions together: mutual exclusion, hold and wait, no preemption and circular wait. Handling methods are prevention, avoidance (Banker's algorithm), detection with recovery, and ignoring it.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Memory Management",
+     "level": "Intermediate",
+     "content": "Paging divides memory into fixed-size frames and pages and avoids external fragmentation. Segmentation divides memory by logical units. Internal fragmentation is wasted space inside an allocated block.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Virtual Memory",
+     "level": "Advanced",
+     "content": "Virtual memory lets programs use more memory than the RAM by keeping parts on disk. A page fault occurs when a needed page is not in memory. Page replacement algorithms include FIFO, LRU and Optimal. Thrashing happens when the system spends more time swapping than executing.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "File Systems and Disk Scheduling",
+     "level": "Intermediate",
+     "content": "A file system organises data on storage using files and directories. Allocation methods are contiguous, linked and indexed. Disk scheduling algorithms such as FCFS, SSTF and SCAN decide the order of serving disk requests.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "computer-networks",
+   "name": "Computer Networks",
+   "icon": "🌐",
+   "category": "Core CS",
+   "description": "OSI and TCP/IP models, IP addressing, protocols and network security basics.",
+   "topics": [
+    {
+     "title": "OSI and TCP/IP Models",
+     "level": "Beginner",
+     "content": "The OSI model has seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application. The TCP/IP model has four: Network Access, Internet, Transport and Application. Each layer serves the one above it.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "IP Addressing and Subnetting",
+     "level": "Intermediate",
+     "content": "An IPv4 address has 32 bits written as four decimal numbers. A subnet mask separates the network part from the host part. With a /24 mask there are 256 addresses, of which 254 are usable for hosts. IPv6 uses 128-bit addresses.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "TCP and UDP",
+     "level": "Intermediate",
+     "content": "TCP is connection-oriented and reliable: it uses a three-way handshake, acknowledgements and retransmission. UDP is connectionless and faster but offers no delivery guarantee. Web pages use TCP; live video and DNS queries often use UDP.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "HTTP, HTTPS and DNS",
+     "level": "Beginner",
+     "content": "HTTP is the protocol of the web, with methods such as GET and POST. HTTPS adds TLS encryption. DNS translates domain names into IP addresses.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Routing and Switching",
+     "level": "Intermediate",
+     "content": "A switch forwards frames within a network using MAC addresses. A router forwards packets between networks using IP addresses and routing tables. Routing protocols include RIP, OSPF and BGP.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Network Devices",
+     "level": "Beginner",
+     "content": "Hub (broadcasts to all ports), switch, router, bridge, gateway, modem and access point. Know which layer each device works at: switches at Layer 2 and routers at Layer 3.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Error Detection and Flow Control",
+     "level": "Advanced",
+     "content": "Error detection methods include parity bit, checksum and CRC. Flow control stops a fast sender from overwhelming a slow receiver, for example with sliding window protocols.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Network Security Basics",
+     "level": "Intermediate",
+     "content": "Core ideas: confidentiality, integrity and availability. Tools include firewalls, encryption, VPNs and digital certificates. Common threats are phishing, malware and denial-of-service attacks.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "software-engineering",
+   "name": "Software Engineering",
+   "icon": "🛠️",
+   "category": "Core CS",
+   "description": "SDLC models, requirements, design, version control and project management.",
+   "topics": [
+    {
+     "title": "Software Development Life Cycle",
+     "level": "Beginner",
+     "content": "The SDLC is the sequence of phases to build software: planning, requirement analysis, design, implementation, testing, deployment and maintenance.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "SDLC Models",
+     "level": "Intermediate",
+     "content": "Waterfall is sequential and suits stable requirements. The V-model pairs each development phase with a test phase. Iterative and incremental models deliver in parts. Spiral adds risk analysis in each loop. Agile delivers working software in short iterations.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Agile and Scrum",
+     "level": "Intermediate",
+     "content": "Agile values individuals, working software, customer collaboration and responding to change. In Scrum, work is done in sprints with roles Product Owner, Scrum Master and Development Team, and events such as sprint planning, daily stand-up, review and retrospective.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Requirements Engineering",
+     "level": "Intermediate",
+     "content": "Requirements are gathered, analysed, documented and validated. Functional requirements describe what the system does; non-functional requirements describe qualities such as performance, security and usability. A Software Requirements Specification (SRS) records them.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Software Design",
+     "level": "Intermediate",
+     "content": "Good design has high cohesion and low coupling. UML diagrams such as use case, class, sequence and activity diagrams model the system. The SOLID principles guide object-oriented design.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Version Control and Git",
+     "level": "Beginner",
+     "content": "Version control tracks changes to code. In Git, commit saves a snapshot, branch creates a parallel line of work, merge combines branches and push/pull share changes with a remote repository such as GitHub.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Software Maintenance",
+     "level": "Intermediate",
+     "content": "Maintenance types are corrective (fix bugs), adaptive (new environment), perfective (improve features) and preventive (reduce future problems). Maintenance often costs more than initial development.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Project Management and Estimation",
+     "level": "Advanced",
+     "content": "Project management covers scheduling, resources, risk and quality. Estimation techniques include function points, COCOMO and expert judgement. A Gantt chart shows the schedule and the critical path shows the tasks that determine the minimum project duration.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "software-testing",
+   "name": "Software Testing",
+   "icon": "🧪",
+   "category": "Core CS",
+   "description": "Testing fundamentals, test design techniques, defect life cycle and tools such as Selenium and JMeter.",
+   "topics": [
+    {
+     "title": "SDLC for Testers",
+     "level": "Beginner",
+     "content": "Testing happens in every SDLC phase. In Waterfall it is a separate phase after coding; in the V-model each development phase has a matching test level; in Agile testing runs continuously inside every sprint.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "STLC - Software Testing Life Cycle",
+     "level": "Beginner",
+     "content": "STLC phases: requirement analysis, test planning, test case development, test environment setup, test execution and test closure. Each phase has entry and exit criteria.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Manual Testing",
+     "level": "Beginner",
+     "content": "Manual testing means a tester executes test cases by hand without automation tools. It suits exploratory, usability and ad-hoc testing. Its drawbacks are time, repetition and human error.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Black-box Testing",
+     "level": "Beginner",
+     "content": "Black-box testing checks behaviour against requirements without looking at the code. Techniques include equivalence partitioning, boundary value analysis, decision tables and state transition testing.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "White-box Testing",
+     "level": "Intermediate",
+     "content": "White-box testing uses knowledge of the code structure. Coverage measures are statement, branch (decision) and path coverage. It is usually done by developers during unit testing.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Static Testing",
+     "level": "Intermediate",
+     "content": "Static testing finds defects without executing the code: reviews, walkthroughs, inspections and static analysis tools. It finds errors early, when they are cheapest to fix.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Dynamic Testing",
+     "level": "Intermediate",
+     "content": "Dynamic testing executes the software with inputs and compares actual results with expected results. Functional and non-functional tests are dynamic.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Unit Testing",
+     "level": "Beginner",
+     "content": "Unit testing checks the smallest parts (methods, classes) in isolation, usually with frameworks such as JUnit. Mocks replace dependencies.",
+     "code": "@Test\nvoid addsTwoNumbers() {\n    assertEquals(5, Calculator.add(2, 3));\n}",
+     "practice": "Write unit tests for a method that checks whether a year is a leap year."
+    },
+    {
+     "title": "Integration Testing",
+     "level": "Intermediate",
+     "content": "Integration testing checks that modules work together and that data passes correctly across interfaces. Approaches are top-down, bottom-up, big-bang and sandwich. Stubs replace lower modules and drivers replace upper modules.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "System Testing",
+     "level": "Intermediate",
+     "content": "System testing evaluates the complete integrated application against the specified requirements in an environment close to production.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Acceptance Testing",
+     "level": "Intermediate",
+     "content": "Acceptance testing confirms the software is ready for delivery. User Acceptance Testing (UAT) is done by clients or end users. Alpha testing happens at the developer's site and beta testing at the user's site.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Functional Testing",
+     "level": "Beginner",
+     "content": "Functional testing verifies what the system does: login, search, payment and other features, according to requirements.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Non-functional Testing",
+     "level": "Intermediate",
+     "content": "Non-functional testing checks qualities such as performance, load, stress, security, usability, compatibility and reliability.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Regression Testing",
+     "level": "Intermediate",
+     "content": "Regression testing re-runs earlier tests after a change to confirm that existing features still work. It is a prime candidate for automation.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Smoke and Sanity Testing",
+     "level": "Beginner",
+     "content": "Smoke testing is a quick check of the main functions of a new build to decide whether it is stable enough for further testing. Sanity testing is a narrow check after a small change or fix to confirm that it works as intended.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Boundary Value Analysis",
+     "level": "Intermediate",
+     "content": "Defects often occur at the edges of input ranges. For a field that accepts 18 to 60, test 17, 18, 19, 59, 60 and 61.",
+     "code": "Valid range: 18 to 60\nTest values: 17 (invalid), 18, 19, 59, 60, 61 (invalid)",
+     "practice": "Design boundary values for a password length of 8 to 16 characters."
+    },
+    {
+     "title": "Equivalence Partitioning",
+     "level": "Intermediate",
+     "content": "Divide inputs into classes that the system treats alike and test one value from each class. For marks 0 to 100 the classes are below 0 (invalid), 0 to 100 (valid) and above 100 (invalid).",
+     "code": null,
+     "practice": "Identify the equivalence classes for an age field that accepts 1 to 120."
+    },
+    {
+     "title": "Test Case Design",
+     "level": "Intermediate",
+     "content": "A good test case has an ID, title, preconditions, steps, test data, expected result, actual result and status. Cases should be clear, independent and traceable to a requirement.",
+     "code": "ID: TC_LOGIN_01\nTitle: Login with valid credentials\nSteps: open login page; enter valid email and password; click Login\nExpected: user lands on the dashboard",
+     "practice": "Write five test cases for a login page, including negative cases."
+    },
+    {
+     "title": "Defect Life Cycle",
+     "level": "Intermediate",
+     "content": "A defect moves through New, Assigned, Open, Fixed, Retest, Verified and Closed. It may also be Rejected, Deferred or Reopened. A defect report records ID, summary, steps, severity, priority, environment and evidence.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Selenium",
+     "level": "Advanced",
+     "content": "Selenium automates web browsers for functional and regression testing. WebDriver controls the browser and locators (id, name, CSS, XPath) find elements. Use waits instead of fixed sleeps.",
+     "code": "WebDriver driver = new ChromeDriver();\ndriver.get(\"http://localhost:8080/login.html\");\ndriver.findElement(By.id(\"email\")).sendKeys(\"student@curiousfreaks.local\");\ndriver.quit();",
+     "practice": "Automate the login test of the CuriousFreaks application."
+    },
+    {
+     "title": "JMeter",
+     "level": "Advanced",
+     "content": "Apache JMeter is a tool for load and performance testing. A test plan contains a thread group (virtual users), samplers (requests), listeners (results) and assertions. Key metrics are response time, throughput and error rate.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "API Testing",
+     "level": "Advanced",
+     "content": "API testing checks endpoints directly: status codes, response body, headers, authentication and error handling. Tools include Postman and REST Assured. Test valid, invalid and missing inputs.",
+     "code": "POST /api/auth/login  {\"email\":\"x\",\"password\":\"y\"}\nExpected: 401 with an error message",
+     "practice": "List test cases for the register API, including duplicate email."
+    }
+   ]
+  },
+  {
+   "slug": "technical-interview",
+   "name": "Technical Interview Preparation",
+   "icon": "💼",
+   "category": "Placement",
+   "description": "How to prepare for the technical round: projects, core subjects and coding.",
+   "topics": [
+    {
+     "title": "How the Technical Round Works",
+     "level": "Beginner",
+     "content": "Interviewers usually start with your introduction and projects, then ask core subjects (OOP, DBMS, OS, networks), one or two coding or logic problems and sometimes a quick puzzle. They look at fundamentals and how you think aloud, not only at the final answer.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Explaining Your Projects",
+     "level": "Beginner",
+     "content": "Prepare a two-minute explanation: the problem, your role, the technology and why you chose it, one challenge you solved and what you would improve. Be ready for questions on every technology you list on your resume.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "OOP Questions",
+     "level": "Intermediate",
+     "content": "Revise the four pillars with real examples, abstract class vs interface, overloading vs overriding, constructors and exception handling.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "DBMS and SQL Questions",
+     "level": "Intermediate",
+     "content": "Be ready for keys, normalization, ACID, joins, indexes and writing queries live, such as the second highest salary.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "OS and Networks Questions",
+     "level": "Intermediate",
+     "content": "Common topics: process vs thread, deadlock conditions, scheduling, paging, OSI layers, TCP vs UDP and what happens when you type a URL in the browser.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Coding Round Tips",
+     "level": "Advanced",
+     "content": "Clarify the problem, discuss an approach and its complexity before coding, handle edge cases, name variables clearly and test with a small example. If stuck, explain your thinking; partial progress is better than silence.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "hr-interview",
+   "name": "HR Interview Preparation",
+   "icon": "🤝",
+   "category": "Placement",
+   "description": "Answer common HR questions with confidence using clear structure.",
+   "topics": [
+    {
+     "title": "Tell Me About Yourself",
+     "level": "Beginner",
+     "content": "Use a short structure: present (education and key skills), past (relevant projects or internships) and future (what role you want). Keep it under two minutes and relevant to the job.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Strengths and Weaknesses",
+     "level": "Beginner",
+     "content": "Choose strengths backed by an example. For weaknesses, name a real but non-critical one and explain what you are doing to improve it.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Why Should We Hire You",
+     "level": "Intermediate",
+     "content": "Connect your skills and attitude to the role's needs, give one concrete example of results, and show that you learn quickly.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Where Do You See Yourself in Five Years",
+     "level": "Intermediate",
+     "content": "Show ambition aligned with the company: growing technical depth, taking more responsibility and contributing to larger projects.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Behavioural Questions and the STAR Method",
+     "level": "Intermediate",
+     "content": "For questions such as \"Tell me about a conflict in your team\", answer with STAR: Situation, Task, Action, Result. Focus on what you did and what you learned.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Relocation, Shifts and Salary Questions",
+     "level": "Intermediate",
+     "content": "Be honest and flexible without sounding desperate. For salary, say you are open to the company's standard fresher package and are more interested in learning and growth.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  },
+  {
+   "slug": "company-placement",
+   "name": "Company Placement Preparation",
+   "icon": "🏢",
+   "category": "Placement",
+   "description": "General preparation guides for service-company hiring drives. Not affiliated with any company.",
+   "topics": [
+    {
+     "title": "How to Use These Guides",
+     "level": "Beginner",
+     "content": "These guides describe commonly reported stages of campus hiring at large IT service companies and what to practise. They are not official. Patterns, cut-offs and tests change every year, so always confirm details on the company's careers page or your placement cell.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "TCS Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: an online test (aptitude, reasoning, verbal, and coding for some roles), followed by technical and HR interviews. Focus on quantitative aptitude, logical reasoning, basic programming, a project you can explain and clear communication.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Infosys Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: online assessment (reasoning, maths, verbal, and for some roles pseudo-code or programming) and interviews. Practise logical reasoning, pseudocode tracing, puzzles and core fundamentals of one programming language.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Wipro Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: online assessment (aptitude, written communication and coding) and interviews. Practise aptitude speed, essay or email writing, and basic coding problems.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Accenture Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: cognitive and technical assessment (including pseudocode and common applications such as MS Office and networking basics) and communication assessment, then interviews. Revise fundamentals and speak clearly.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Cognizant Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: aptitude and technical online tests followed by interviews. Practise aptitude, logical reasoning, basic programming and SQL.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "Capgemini Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: online games or aptitude, technical and communication assessments, and interviews. Practise reasoning, verbal ability and programming basics.",
+     "code": null,
+     "practice": null
+    },
+    {
+     "title": "HCL Preparation",
+     "level": "Intermediate",
+     "content": "Commonly reported stages: aptitude and technical tests followed by interviews. Revise aptitude, one programming language, DBMS and networking basics.",
+     "code": null,
+     "practice": null
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "s": "java",
+   "t": "Introduction to Java",
+   "d": "Easy",
+   "q": "Which of these is the entry point of a Java application?",
+   "o": [
+    "public static void main(String[] args)",
+    "public void start()",
+    "static void run()",
+    "void main()"
+   ],
+   "a": 0,
+   "e": "Execution begins at the public static void main(String[] args) method."
+  },
+  {
+   "s": "java",
+   "t": "Introduction to Java",
+   "d": "Easy",
+   "q": "Java source code is compiled into which form?",
+   "o": [
+    "Machine code",
+    "Bytecode",
+    "Assembly",
+    "Script"
+   ],
+   "a": 1,
+   "e": "The compiler produces bytecode, which the JVM runs."
+  },
+  {
+   "s": "java",
+   "t": "Variables and Data Types",
+   "d": "Easy",
+   "q": "Which data type stores true or false?",
+   "o": [
+    "int",
+    "char",
+    "boolean",
+    "String"
+   ],
+   "a": 2,
+   "e": "boolean holds true or false."
+  },
+  {
+   "s": "java",
+   "t": "Operators",
+   "d": "Easy",
+   "q": "What is the output of System.out.println(7 / 2);",
+   "o": [
+    "3.5",
+    "3",
+    "4",
+    "2"
+   ],
+   "a": 1,
+   "e": "Both operands are int, so the result is truncated to 3."
+  },
+  {
+   "s": "java",
+   "t": "Strings",
+   "d": "Medium",
+   "q": "Which method should be used to compare the contents of two strings?",
+   "o": [
+    "==",
+    "equals()",
+    "compare",
+    "is()"
+   ],
+   "a": 1,
+   "e": "equals() compares contents; == compares references."
+  },
+  {
+   "s": "java",
+   "t": "Arrays",
+   "d": "Easy",
+   "q": "What is the index of the last element of an array of length n?",
+   "o": [
+    "n",
+    "n+1",
+    "n-1",
+    "0"
+   ],
+   "a": 2,
+   "e": "Indexing starts at 0, so the last index is n - 1."
+  },
+  {
+   "s": "java",
+   "t": "Loops",
+   "d": "Medium",
+   "q": "How many times does for(int i=0;i<5;i++) execute its body?",
+   "o": [
+    "4",
+    "5",
+    "6",
+    "Infinite"
+   ],
+   "a": 1,
+   "e": "i takes values 0 to 4, which is 5 iterations."
+  },
+  {
+   "s": "java",
+   "t": "Inheritance",
+   "d": "Medium",
+   "q": "Which keyword is used to inherit a class in Java?",
+   "o": [
+    "implements",
+    "extends",
+    "inherits",
+    "super"
+   ],
+   "a": 1,
+   "e": "A class inherits another class using extends."
+  },
+  {
+   "s": "java",
+   "t": "Polymorphism",
+   "d": "Medium",
+   "q": "Method overriding is an example of:",
+   "o": [
+    "Compile-time polymorphism",
+    "Run-time polymorphism",
+    "Encapsulation",
+    "Abstraction"
+   ],
+   "a": 1,
+   "e": "The overridden method is chosen at run time based on the object type."
+  },
+  {
+   "s": "java",
+   "t": "Abstraction",
+   "d": "Medium",
+   "q": "Which of the following cannot be instantiated?",
+   "o": [
+    "Concrete class",
+    "Abstract class",
+    "Final class",
+    "Static class"
+   ],
+   "a": 1,
+   "e": "Abstract classes cannot be instantiated directly."
+  },
+  {
+   "s": "java",
+   "t": "Exception Handling",
+   "d": "Medium",
+   "q": "Which block always executes whether or not an exception occurs?",
+   "o": [
+    "try",
+    "catch",
+    "finally",
+    "throw"
+   ],
+   "a": 2,
+   "e": "finally runs in both cases (except when the JVM exits)."
+  },
+  {
+   "s": "java",
+   "t": "Collections",
+   "d": "Medium",
+   "q": "Which collection does not allow duplicate elements?",
+   "o": [
+    "ArrayList",
+    "LinkedList",
+    "HashSet",
+    "Vector"
+   ],
+   "a": 2,
+   "e": "A Set stores unique elements."
+  },
+  {
+   "s": "java",
+   "t": "Collections",
+   "d": "Hard",
+   "q": "In a HashMap, which two methods decide key equality and bucket?",
+   "o": [
+    "toString and clone",
+    "equals and hashCode",
+    "compareTo and equals",
+    "finalize and hashCode"
+   ],
+   "a": 1,
+   "e": "hashCode finds the bucket and equals compares the keys in it."
+  },
+  {
+   "s": "java",
+   "t": "Recursion",
+   "d": "Hard",
+   "q": "What happens if a recursive method has no base case?",
+   "o": [
+    "It returns 0",
+    "StackOverflowError",
+    "Compile error",
+    "It runs once"
+   ],
+   "a": 1,
+   "e": "Calls keep stacking until the stack overflows."
+  },
+  {
+   "s": "java",
+   "t": "JDBC",
+   "d": "Hard",
+   "q": "Which JDBC interface helps prevent SQL injection?",
+   "o": [
+    "Statement",
+    "PreparedStatement",
+    "Connection",
+    "ResultSet"
+   ],
+   "a": 1,
+   "e": "PreparedStatement sends values as parameters, not as part of the SQL text."
+  },
+  {
+   "s": "python",
+   "t": "Introduction to Python",
+   "d": "Easy",
+   "q": "How does Python define a block of code?",
+   "o": [
+    "Braces",
+    "Indentation",
+    "Semicolons",
+    "Parentheses"
+   ],
+   "a": 1,
+   "e": "Python uses indentation for blocks."
+  },
+  {
+   "s": "python",
+   "t": "Lists, Tuples and Sets",
+   "d": "Easy",
+   "q": "Which of these is immutable?",
+   "o": [
+    "list",
+    "dict",
+    "tuple",
+    "set"
+   ],
+   "a": 2,
+   "e": "Tuples cannot be changed after creation."
+  },
+  {
+   "s": "python",
+   "t": "Operators and Input",
+   "d": "Easy",
+   "q": "What is the value of 7 // 2 in Python?",
+   "o": [
+    "3.5",
+    "3",
+    "4",
+    "2"
+   ],
+   "a": 1,
+   "e": "// is floor division."
+  },
+  {
+   "s": "python",
+   "t": "Operators and Input",
+   "d": "Medium",
+   "q": "What type does input() return?",
+   "o": [
+    "int",
+    "float",
+    "str",
+    "bool"
+   ],
+   "a": 2,
+   "e": "input() always returns a string."
+  },
+  {
+   "s": "python",
+   "t": "Dictionaries",
+   "d": "Medium",
+   "q": "Which method safely reads a missing key without an error?",
+   "o": [
+    "get()",
+    "find()",
+    "fetch()",
+    "read()"
+   ],
+   "a": 0,
+   "e": "dict.get(key) returns None (or a default) for a missing key."
+  },
+  {
+   "s": "python",
+   "t": "Functions",
+   "d": "Medium",
+   "q": "What does a function return if it has no return statement?",
+   "o": [
+    "0",
+    "None",
+    "Empty string",
+    "Error"
+   ],
+   "a": 1,
+   "e": "It returns None."
+  },
+  {
+   "s": "c-programming",
+   "t": "Pointers",
+   "d": "Easy",
+   "q": "Which operator gives the address of a variable in C?",
+   "o": [
+    "*",
+    "&",
+    "#",
+    "@"
+   ],
+   "a": 1,
+   "e": "& is the address-of operator."
+  },
+  {
+   "s": "c-programming",
+   "t": "Strings",
+   "d": "Easy",
+   "q": "A C string ends with which character?",
+   "o": [
+    "'\\n'",
+    "'\\0'",
+    "' '",
+    "'.'"
+   ],
+   "a": 1,
+   "e": "The null character marks the end of the string."
+  },
+  {
+   "s": "c-programming",
+   "t": "Variables and Data Types",
+   "d": "Easy",
+   "q": "Which format specifier prints an int?",
+   "o": [
+    "%f",
+    "%c",
+    "%d",
+    "%s"
+   ],
+   "a": 2,
+   "e": "%d prints an integer."
+  },
+  {
+   "s": "c-programming",
+   "t": "Structures and Dynamic Memory",
+   "d": "Medium",
+   "q": "Which function allocates memory dynamically in C?",
+   "o": [
+    "alloc",
+    "malloc",
+    "new",
+    "create"
+   ],
+   "a": 1,
+   "e": "malloc allocates memory on the heap."
+  },
+  {
+   "s": "c-programming",
+   "t": "Arrays",
+   "d": "Medium",
+   "q": "What happens when you access an array outside its bounds in C?",
+   "o": [
+    "Compile error",
+    "Exception",
+    "Undefined behaviour",
+    "Returns 0"
+   ],
+   "a": 2,
+   "e": "C does not check bounds, so behaviour is undefined."
+  },
+  {
+   "s": "c-programming",
+   "t": "Operators",
+   "d": "Medium",
+   "q": "What is the value of 5 & 3 in C?",
+   "o": [
+    "1",
+    "2",
+    "7",
+    "8"
+   ],
+   "a": 0,
+   "e": "0101 AND 0011 = 0001 which is 1."
+  },
+  {
+   "s": "cpp",
+   "t": "Input and Output",
+   "d": "Easy",
+   "q": "Which object is used to print output in C++?",
+   "o": [
+    "cin",
+    "cout",
+    "print",
+    "echo"
+   ],
+   "a": 1,
+   "e": "cout prints to standard output."
+  },
+  {
+   "s": "cpp",
+   "t": "Classes and Objects",
+   "d": "Easy",
+   "q": "Which access specifier is the default for class members in C++?",
+   "o": [
+    "public",
+    "private",
+    "protected",
+    "friend"
+   ],
+   "a": 1,
+   "e": "Class members are private by default."
+  },
+  {
+   "s": "cpp",
+   "t": "References and Pointers",
+   "d": "Medium",
+   "q": "A C++ reference must be:",
+   "o": [
+    "Initialised when declared",
+    "Null",
+    "Dynamically allocated",
+    "Of type void"
+   ],
+   "a": 0,
+   "e": "A reference must refer to an existing object when it is declared."
+  },
+  {
+   "s": "cpp",
+   "t": "Polymorphism and Virtual Functions",
+   "d": "Hard",
+   "q": "Which keyword enables run-time polymorphism for a function?",
+   "o": [
+    "static",
+    "virtual",
+    "const",
+    "inline"
+   ],
+   "a": 1,
+   "e": "A virtual function is resolved at run time."
+  },
+  {
+   "s": "cpp",
+   "t": "STL Containers",
+   "d": "Medium",
+   "q": "Which STL container stores sorted unique keys with values?",
+   "o": [
+    "vector",
+    "map",
+    "stack",
+    "queue"
+   ],
+   "a": 1,
+   "e": "map stores key-value pairs sorted by key."
+  },
+  {
+   "s": "cpp",
+   "t": "Constructors and Destructors",
+   "d": "Medium",
+   "q": "The destructor of a class ClassName is written as:",
+   "o": [
+    "~ClassName()",
+    "ClassName~()",
+    "delete ClassName()",
+    "ClassName.end()"
+   ],
+   "a": 0,
+   "e": "The destructor name is the class name prefixed with ~."
+  },
+  {
+   "s": "dsa",
+   "t": "Searching",
+   "d": "Easy",
+   "q": "What is the time complexity of binary search?",
+   "o": [
+    "O(n)",
+    "O(log n)",
+    "O(n log n)",
+    "O(1)"
+   ],
+   "a": 1,
+   "e": "The search range halves each step."
+  },
+  {
+   "s": "dsa",
+   "t": "Stacks",
+   "d": "Easy",
+   "q": "Which data structure follows LIFO?",
+   "o": [
+    "Queue",
+    "Stack",
+    "Array",
+    "Tree"
+   ],
+   "a": 1,
+   "e": "Stack is last in first out."
+  },
+  {
+   "s": "dsa",
+   "t": "Queues",
+   "d": "Easy",
+   "q": "Which data structure follows FIFO?",
+   "o": [
+    "Stack",
+    "Queue",
+    "Tree",
+    "Graph"
+   ],
+   "a": 1,
+   "e": "Queue is first in first out."
+  },
+  {
+   "s": "dsa",
+   "t": "Sorting",
+   "d": "Medium",
+   "q": "What is the worst-case time complexity of quick sort?",
+   "o": [
+    "O(n log n)",
+    "O(n^2)",
+    "O(n)",
+    "O(log n)"
+   ],
+   "a": 1,
+   "e": "A bad pivot choice leads to O(n^2)."
+  },
+  {
+   "s": "dsa",
+   "t": "Sorting",
+   "d": "Medium",
+   "q": "Which sorting algorithm always runs in O(n log n)?",
+   "o": [
+    "Bubble sort",
+    "Merge sort",
+    "Insertion sort",
+    "Selection sort"
+   ],
+   "a": 1,
+   "e": "Merge sort splits and merges in O(n log n) always."
+  },
+  {
+   "s": "dsa",
+   "t": "Trees",
+   "d": "Medium",
+   "q": "Which traversal of a BST gives sorted order?",
+   "o": [
+    "Preorder",
+    "Inorder",
+    "Postorder",
+    "Level order"
+   ],
+   "a": 1,
+   "e": "Inorder visits left, root, right, giving ascending order."
+  },
+  {
+   "s": "dsa",
+   "t": "Graphs",
+   "d": "Medium",
+   "q": "Which data structure does BFS use?",
+   "o": [
+    "Stack",
+    "Queue",
+    "Heap",
+    "Array only"
+   ],
+   "a": 1,
+   "e": "BFS uses a queue."
+  },
+  {
+   "s": "dsa",
+   "t": "Hashing",
+   "d": "Medium",
+   "q": "Average time to look up a key in a hash table is:",
+   "o": [
+    "O(1)",
+    "O(n)",
+    "O(log n)",
+    "O(n^2)"
+   ],
+   "a": 0,
+   "e": "With a good hash function lookup is O(1) on average."
+  },
+  {
+   "s": "dsa",
+   "t": "Linked Lists",
+   "d": "Hard",
+   "q": "Which technique detects a cycle in a linked list?",
+   "o": [
+    "Binary search",
+    "Slow and fast pointers",
+    "Two stacks",
+    "Recursion on length"
+   ],
+   "a": 1,
+   "e": "Floyd's cycle detection uses slow and fast pointers."
+  },
+  {
+   "s": "dsa",
+   "t": "Dynamic Programming",
+   "d": "Hard",
+   "q": "Dynamic programming mainly avoids:",
+   "o": [
+    "Sorting",
+    "Recomputing overlapping subproblems",
+    "Recursion",
+    "Loops"
+   ],
+   "a": 1,
+   "e": "It stores results of subproblems for reuse."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "DDL - Data Definition Language",
+   "d": "Easy",
+   "q": "Which command removes all rows but keeps the table structure?",
+   "o": [
+    "DROP",
+    "TRUNCATE",
+    "REMOVE",
+    "CLEAR"
+   ],
+   "a": 1,
+   "e": "TRUNCATE empties the table and keeps its structure."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "SELECT",
+   "d": "Easy",
+   "q": "Which clause is used to sort query results?",
+   "o": [
+    "GROUP BY",
+    "ORDER BY",
+    "SORT",
+    "HAVING"
+   ],
+   "a": 1,
+   "e": "ORDER BY sorts the result set."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "WHERE",
+   "d": "Easy",
+   "q": "Which operator matches a pattern in SQL?",
+   "o": [
+    "LIKE",
+    "MATCH",
+    "SAME",
+    "PATTERN"
+   ],
+   "a": 0,
+   "e": "LIKE with % and _ matches patterns."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "GROUP BY and HAVING",
+   "d": "Medium",
+   "q": "Which clause filters groups after aggregation?",
+   "o": [
+    "WHERE",
+    "HAVING",
+    "FILTER",
+    "LIMIT"
+   ],
+   "a": 1,
+   "e": "HAVING filters groups; WHERE filters rows."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "Joins",
+   "d": "Medium",
+   "q": "Which join returns all rows from the left table and matching rows from the right?",
+   "o": [
+    "INNER JOIN",
+    "LEFT JOIN",
+    "CROSS JOIN",
+    "SELF JOIN"
+   ],
+   "a": 1,
+   "e": "LEFT JOIN keeps every left row."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "Keys",
+   "d": "Medium",
+   "q": "A primary key can contain:",
+   "o": [
+    "NULL values",
+    "Duplicate values",
+    "Unique non-null values",
+    "Only text"
+   ],
+   "a": 2,
+   "e": "A primary key is unique and not null."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "Normalization",
+   "d": "Hard",
+   "q": "A table in 2NF must not have:",
+   "o": [
+    "Atomic values",
+    "Partial dependency",
+    "Primary key",
+    "Foreign key"
+   ],
+   "a": 1,
+   "e": "2NF removes partial dependency on a composite key."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "Transactions",
+   "d": "Medium",
+   "q": "In ACID, the letter 'A' stands for:",
+   "o": [
+    "Accuracy",
+    "Atomicity",
+    "Availability",
+    "Authorization"
+   ],
+   "a": 1,
+   "e": "Atomicity means all or nothing."
+  },
+  {
+   "s": "sql-dbms",
+   "t": "TCL - Transaction Control Language",
+   "d": "Medium",
+   "q": "Which command undoes the changes of the current transaction?",
+   "o": [
+    "COMMIT",
+    "ROLLBACK",
+    "REVOKE",
+    "UNDO"
+   ],
+   "a": 1,
+   "e": "ROLLBACK reverts uncommitted changes."
+  },
+  {
+   "s": "operating-systems",
+   "t": "Deadlocks",
+   "d": "Medium",
+   "q": "Which is NOT a necessary condition for deadlock?",
+   "o": [
+    "Mutual exclusion",
+    "Hold and wait",
+    "Preemption",
+    "Circular wait"
+   ],
+   "a": 2,
+   "e": "Deadlock requires no preemption, not preemption."
+  },
+  {
+   "s": "operating-systems",
+   "t": "CPU Scheduling",
+   "d": "Medium",
+   "q": "Which scheduling algorithm uses a time quantum?",
+   "o": [
+    "FCFS",
+    "SJF",
+    "Round Robin",
+    "Priority"
+   ],
+   "a": 2,
+   "e": "Round Robin gives each process a fixed quantum."
+  },
+  {
+   "s": "operating-systems",
+   "t": "Processes and Threads",
+   "d": "Easy",
+   "q": "Threads of the same process share:",
+   "o": [
+    "Stack",
+    "Registers",
+    "Memory (heap and code)",
+    "Program counter"
+   ],
+   "a": 2,
+   "e": "Threads share the process's code and heap; each has its own stack and registers."
+  },
+  {
+   "s": "operating-systems",
+   "t": "Virtual Memory",
+   "d": "Medium",
+   "q": "A page fault occurs when:",
+   "o": [
+    "The page is in RAM",
+    "The needed page is not in RAM",
+    "The disk is full",
+    "The CPU is idle"
+   ],
+   "a": 1,
+   "e": "The page must be brought in from disk."
+  },
+  {
+   "s": "operating-systems",
+   "t": "Memory Management",
+   "d": "Medium",
+   "q": "Paging avoids which type of fragmentation?",
+   "o": [
+    "Internal",
+    "External",
+    "Both",
+    "Neither"
+   ],
+   "a": 1,
+   "e": "Fixed-size frames remove external fragmentation."
+  },
+  {
+   "s": "operating-systems",
+   "t": "Introduction to Operating Systems",
+   "d": "Easy",
+   "q": "Which is an operating system?",
+   "o": [
+    "Oracle",
+    "Linux",
+    "Python",
+    "Chrome"
+   ],
+   "a": 1,
+   "e": "Linux is an operating system."
+  },
+  {
+   "s": "computer-networks",
+   "t": "OSI and TCP/IP Models",
+   "d": "Easy",
+   "q": "How many layers are there in the OSI model?",
+   "o": [
+    "4",
+    "5",
+    "7",
+    "8"
+   ],
+   "a": 2,
+   "e": "The OSI model has seven layers."
+  },
+  {
+   "s": "computer-networks",
+   "t": "TCP and UDP",
+   "d": "Easy",
+   "q": "Which protocol is connectionless?",
+   "o": [
+    "TCP",
+    "UDP",
+    "HTTP",
+    "FTP"
+   ],
+   "a": 1,
+   "e": "UDP is connectionless."
+  },
+  {
+   "s": "computer-networks",
+   "t": "HTTP, HTTPS and DNS",
+   "d": "Easy",
+   "q": "DNS is used to:",
+   "o": [
+    "Encrypt data",
+    "Translate domain names to IP addresses",
+    "Assign MAC addresses",
+    "Route packets"
+   ],
+   "a": 1,
+   "e": "DNS maps names to IP addresses."
+  },
+  {
+   "s": "computer-networks",
+   "t": "IP Addressing and Subnetting",
+   "d": "Medium",
+   "q": "How many usable host addresses are in a /24 IPv4 network?",
+   "o": [
+    "256",
+    "254",
+    "255",
+    "253"
+   ],
+   "a": 1,
+   "e": "256 addresses minus the network and broadcast addresses."
+  },
+  {
+   "s": "computer-networks",
+   "t": "Routing and Switching",
+   "d": "Medium",
+   "q": "A router works at which OSI layer?",
+   "o": [
+    "Layer 1",
+    "Layer 2",
+    "Layer 3",
+    "Layer 4"
+   ],
+   "a": 2,
+   "e": "Routers operate at the Network layer."
+  },
+  {
+   "s": "computer-networks",
+   "t": "Network Devices",
+   "d": "Easy",
+   "q": "Which device forwards frames using MAC addresses?",
+   "o": [
+    "Router",
+    "Switch",
+    "Modem",
+    "Repeater"
+   ],
+   "a": 1,
+   "e": "A switch uses MAC addresses."
+  },
+  {
+   "s": "software-engineering",
+   "t": "SDLC Models",
+   "d": "Easy",
+   "q": "Which SDLC model is strictly sequential?",
+   "o": [
+    "Agile",
+    "Waterfall",
+    "Spiral",
+    "Scrum"
+   ],
+   "a": 1,
+   "e": "Waterfall completes each phase before the next."
+  },
+  {
+   "s": "software-engineering",
+   "t": "Agile and Scrum",
+   "d": "Medium",
+   "q": "In Scrum, a fixed-length iteration is called:",
+   "o": [
+    "Release",
+    "Sprint",
+    "Phase",
+    "Cycle"
+   ],
+   "a": 1,
+   "e": "Scrum work is done in sprints."
+  },
+  {
+   "s": "software-engineering",
+   "t": "Software Design",
+   "d": "Medium",
+   "q": "Good software design has:",
+   "o": [
+    "Low cohesion, high coupling",
+    "High cohesion, low coupling",
+    "High cohesion, high coupling",
+    "Low cohesion, low coupling"
+   ],
+   "a": 1,
+   "e": "Modules should be cohesive and loosely coupled."
+  },
+  {
+   "s": "software-engineering",
+   "t": "Requirements Engineering",
+   "d": "Medium",
+   "q": "Response time of a system is a:",
+   "o": [
+    "Functional requirement",
+    "Non-functional requirement",
+    "Design constraint only",
+    "Test case"
+   ],
+   "a": 1,
+   "e": "Performance is a non-functional requirement."
+  },
+  {
+   "s": "software-engineering",
+   "t": "Software Maintenance",
+   "d": "Medium",
+   "q": "Fixing bugs after release is which type of maintenance?",
+   "o": [
+    "Corrective",
+    "Adaptive",
+    "Perfective",
+    "Preventive"
+   ],
+   "a": 0,
+   "e": "Corrective maintenance fixes defects."
+  },
+  {
+   "s": "software-testing",
+   "t": "Boundary Value Analysis",
+   "d": "Medium",
+   "q": "For an input range 18 to 60, which set is the best boundary test?",
+   "o": [
+    "18, 60",
+    "17, 18, 19, 59, 60, 61",
+    "20, 40, 50",
+    "0, 100"
+   ],
+   "a": 1,
+   "e": "Test just below, on and just above each boundary."
+  },
+  {
+   "s": "software-testing",
+   "t": "Equivalence Partitioning",
+   "d": "Medium",
+   "q": "Equivalence partitioning reduces test cases by:",
+   "o": [
+    "Testing every value",
+    "Testing one value from each class",
+    "Skipping invalid input",
+    "Testing only the maximum"
+   ],
+   "a": 1,
+   "e": "One representative per class is enough."
+  },
+  {
+   "s": "software-testing",
+   "t": "Smoke and Sanity Testing",
+   "d": "Easy",
+   "q": "A quick check of a new build's critical functions is:",
+   "o": [
+    "Regression testing",
+    "Smoke testing",
+    "Load testing",
+    "Alpha testing"
+   ],
+   "a": 1,
+   "e": "Smoke testing checks build stability."
+  },
+  {
+   "s": "software-testing",
+   "t": "Regression Testing",
+   "d": "Easy",
+   "q": "Re-running tests after a code change to ensure old features still work is:",
+   "o": [
+    "Smoke testing",
+    "Regression testing",
+    "Unit testing",
+    "Static testing"
+   ],
+   "a": 1,
+   "e": "That is regression testing."
+  },
+  {
+   "s": "software-testing",
+   "t": "Static Testing",
+   "d": "Medium",
+   "q": "Which is a static testing activity?",
+   "o": [
+    "Running the program",
+    "Code review",
+    "Load test",
+    "Selenium script"
+   ],
+   "a": 1,
+   "e": "Reviews find defects without executing code."
+  },
+  {
+   "s": "software-testing",
+   "t": "Defect Life Cycle",
+   "d": "Medium",
+   "q": "A fixed defect that fails retesting becomes:",
+   "o": [
+    "Closed",
+    "Reopened",
+    "Deferred",
+    "Rejected"
+   ],
+   "a": 1,
+   "e": "A failed retest reopens the defect."
+  },
+  {
+   "s": "software-testing",
+   "t": "Unit Testing",
+   "d": "Easy",
+   "q": "JUnit is used for:",
+   "o": [
+    "Load testing",
+    "Unit testing of Java code",
+    "Browser automation",
+    "Database design"
+   ],
+   "a": 1,
+   "e": "JUnit is a Java unit testing framework."
+  },
+  {
+   "s": "software-testing",
+   "t": "JMeter",
+   "d": "Medium",
+   "q": "Apache JMeter is mainly used for:",
+   "o": [
+    "Performance and load testing",
+    "Static analysis",
+    "UI design",
+    "Code review"
+   ],
+   "a": 0,
+   "e": "JMeter generates load to measure performance."
+  },
+  {
+   "s": "software-testing",
+   "t": "Selenium",
+   "d": "Medium",
+   "q": "Selenium automates:",
+   "o": [
+    "Databases",
+    "Web browsers",
+    "Operating systems",
+    "Mobile hardware"
+   ],
+   "a": 1,
+   "e": "Selenium WebDriver controls web browsers."
+  },
+  {
+   "s": "software-testing",
+   "t": "White-box Testing",
+   "d": "Medium",
+   "q": "Branch coverage is a measure used in:",
+   "o": [
+    "Black-box testing",
+    "White-box testing",
+    "Usability testing",
+    "UAT"
+   ],
+   "a": 1,
+   "e": "Coverage measures need knowledge of the code."
+  },
+  {
+   "s": "technical-interview",
+   "t": "Explaining Your Projects",
+   "d": "Easy",
+   "q": "When describing a project you should first explain:",
+   "o": [
+    "Every line of code",
+    "The problem it solves",
+    "Your hobbies",
+    "The font used"
+   ],
+   "a": 1,
+   "e": "Start with the problem and your role."
+  },
+  {
+   "s": "technical-interview",
+   "t": "Coding Round Tips",
+   "d": "Medium",
+   "q": "Before writing code in an interview you should:",
+   "o": [
+    "Start typing immediately",
+    "Clarify the problem and discuss the approach",
+    "Ask for the answer",
+    "Skip edge cases"
+   ],
+   "a": 1,
+   "e": "Clarify, plan and mention complexity first."
+  },
+  {
+   "s": "hr-interview",
+   "t": "Behavioural Questions and the STAR Method",
+   "d": "Easy",
+   "q": "STAR stands for:",
+   "o": [
+    "Situation, Task, Action, Result",
+    "Skill, Time, Approach, Review",
+    "Story, Tone, Answer, Reply",
+    "Start, Think, Act, Report"
+   ],
+   "a": 0,
+   "e": "STAR is Situation, Task, Action, Result."
+  },
+  {
+   "s": "hr-interview",
+   "t": "Tell Me About Yourself",
+   "d": "Easy",
+   "q": "A good self-introduction should be around:",
+   "o": [
+    "10 seconds",
+    "Under two minutes and job relevant",
+    "10 minutes",
+    "Only personal hobbies"
+   ],
+   "a": 1,
+   "e": "Keep it short and relevant."
+  },
+  {
+   "s": "company-placement",
+   "t": "How to Use These Guides",
+   "d": "Easy",
+   "q": "Where should you confirm the current hiring pattern of a company?",
+   "o": [
+    "Social media rumours",
+    "The official careers page or placement cell",
+    "Old forum posts",
+    "Guess"
+   ],
+   "a": 1,
+   "e": "Patterns change, so use official sources."
+  },
+  {
+   "s": "verbal-ability",
+   "t": "Synonyms",
+   "d": "Easy",
+   "q": "Choose the synonym of \"Rapid\".",
+   "o": [
+    "Slow",
+    "Quick",
+    "Weak",
+    "Dull"
+   ],
+   "a": 1,
+   "e": "Rapid means quick."
+  },
+  {
+   "s": "verbal-ability",
+   "t": "Antonyms",
+   "d": "Easy",
+   "q": "Choose the antonym of \"Ancient\".",
+   "o": [
+    "Old",
+    "Modern",
+    "Historic",
+    "Aged"
+   ],
+   "a": 1,
+   "e": "Modern is the opposite of ancient."
+  },
+  {
+   "s": "verbal-ability",
+   "t": "Grammar",
+   "d": "Medium",
+   "q": "Choose the correct sentence.",
+   "o": [
+    "Each of the students have a book.",
+    "Each of the students has a book.",
+    "Each of the student have a book.",
+    "Each students has a book."
+   ],
+   "a": 1,
+   "e": "\"Each\" takes a singular verb."
+  },
+  {
+   "s": "verbal-ability",
+   "t": "Error Detection",
+   "d": "Medium",
+   "q": "Find the error: \"He don't like coffee.\"",
+   "o": [
+    "He",
+    "don't",
+    "like",
+    "coffee"
+   ],
+   "a": 1,
+   "e": "It should be \"doesn't\"."
+  },
+  {
+   "s": "verbal-ability",
+   "t": "Vocabulary",
+   "d": "Easy",
+   "q": "\"Candid\" most nearly means:",
+   "o": [
+    "Frank",
+    "Secretive",
+    "Angry",
+    "Lazy"
+   ],
+   "a": 0,
+   "e": "Candid means open and honest."
+  },
+  {
+   "s": "verbal-ability",
+   "t": "Sentence Correction",
+   "d": "Medium",
+   "q": "Choose the correct form: \"She has been working here ___ 2019.\"",
+   "o": [
+    "for",
+    "since",
+    "from",
+    "by"
+   ],
+   "a": 1,
+   "e": "\"Since\" is used with a point in time."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Alphabet Series",
+   "d": "Easy",
+   "q": "What is the opposite letter of D in the alphabet?",
+   "o": [
+    "W",
+    "X",
+    "V",
+    "C"
+   ],
+   "a": 1,
+   "e": "D is position 4, opposite is 27 - 4 = 23, which is W."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the angle between the hands at 3:00?",
+   "o": [
+    "60 degrees",
+    "90 degrees",
+    "120 degrees",
+    "180 degrees"
+   ],
+   "a": 1,
+   "e": "30 x 3 = 90 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Blood Relations",
+   "d": "Medium",
+   "q": "A's mother is B's sister. How is B related to A?",
+   "o": [
+    "Aunt",
+    "Mother",
+    "Sister",
+    "Cousin"
+   ],
+   "a": 0,
+   "e": "B is the sister of A's mother, so B is A's maternal aunt."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Directions",
+   "d": "Medium",
+   "q": "A man walks 3 km north, then 4 km east. How far is he from the start?",
+   "o": [
+    "7 km",
+    "5 km",
+    "1 km",
+    "12 km"
+   ],
+   "a": 1,
+   "e": "The distance is sqrt(3^2 + 4^2) = 5 km."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Calendars",
+   "d": "Medium",
+   "q": "How many odd days are in an ordinary year?",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "7"
+   ],
+   "a": 1,
+   "e": "365 = 52 weeks + 1 day."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Syllogisms",
+   "d": "Medium",
+   "q": "All cats are animals. All animals are living. Conclusion: All cats are living. Is it true?",
+   "o": [
+    "Definitely true",
+    "Definitely false",
+    "Cannot be determined",
+    "Partly true"
+   ],
+   "a": 0,
+   "e": "The conclusion follows from the two statements."
+  },
+  {
+   "s": "aptitude",
+   "t": "Number System",
+   "d": "Easy",
+   "q": "Which number is divisible by 9?",
+   "o": [
+    "1234",
+    "2349",
+    "4571",
+    "8802"
+   ],
+   "a": 1,
+   "e": "2+3+4+9 = 18, divisible by 9."
+  },
+  {
+   "s": "aptitude",
+   "t": "Number System",
+   "d": "Medium",
+   "q": "The HCF of two numbers is 4 and their LCM is 48. If one number is 12, the other is:",
+   "o": [
+    "16",
+    "24",
+    "36",
+    "48"
+   ],
+   "a": 0,
+   "e": "HCF x LCM = product, so 4 x 48 / 12 = 16."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Medium",
+   "q": "A value rises by 20% and then falls by 20%. The net change is:",
+   "o": [
+    "0%",
+    "4% decrease",
+    "4% increase",
+    "2% decrease"
+   ],
+   "a": 1,
+   "e": "20 - 20 - 400/100 = -4%."
+  },
+  {
+   "s": "aptitude",
+   "t": "Average",
+   "d": "Medium",
+   "q": "A car goes at 40 km/h and returns the same distance at 60 km/h. Average speed is:",
+   "o": [
+    "50 km/h",
+    "48 km/h",
+    "45 km/h",
+    "52 km/h"
+   ],
+   "a": 1,
+   "e": "2 x 40 x 60 / 100 = 48 km/h."
+  },
+  {
+   "s": "aptitude",
+   "t": "Probability",
+   "d": "Easy",
+   "q": "Probability of getting an even number on a fair die:",
+   "o": [
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3"
+   ],
+   "a": 2,
+   "e": "Three even outcomes out of six."
+  },
+  {
+   "s": "aptitude",
+   "t": "Permutation and Combination",
+   "d": "Medium",
+   "q": "In how many ways can 3 people be arranged in a row?",
+   "o": [
+    "3",
+    "6",
+    "9",
+    "12"
+   ],
+   "a": 1,
+   "e": "3! = 6."
+  },
+  {
+   "s": "aptitude",
+   "t": "Profit and Loss",
+   "d": "Medium",
+   "q": "An item bought for 500 is sold at 20% profit. Selling price is:",
+   "o": [
+    "550",
+    "600",
+    "620",
+    "650"
+   ],
+   "a": 1,
+   "e": "500 x 1.2 = 600."
+  },
+  {
+   "s": "aptitude",
+   "t": "Pipes and Cisterns",
+   "d": "Hard",
+   "q": "A fills a tank in 6 hours and B empties it in 12 hours. Together they fill it in:",
+   "o": [
+    "8 hours",
+    "12 hours",
+    "10 hours",
+    "9 hours"
+   ],
+   "a": 1,
+   "e": "Net rate = 1/6 - 1/12 = 1/12 per hour."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Easy",
+   "q": "What is 15% of 240?",
+   "o": [
+    "26",
+    "56",
+    "46",
+    "36"
+   ],
+   "a": 3,
+   "e": "15/100 x 240 = 36."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Easy",
+   "q": "What is 35% of 400?",
+   "o": [
+    "140",
+    "160",
+    "130",
+    "150"
+   ],
+   "a": 0,
+   "e": "35/100 x 400 = 140."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Easy",
+   "q": "What is 12% of 150?",
+   "o": [
+    "18",
+    "28",
+    "8",
+    "38"
+   ],
+   "a": 0,
+   "e": "12/100 x 150 = 18."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Easy",
+   "q": "What is 25% of 360?",
+   "o": [
+    "110",
+    "80",
+    "90",
+    "100"
+   ],
+   "a": 2,
+   "e": "25/100 x 360 = 90."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Easy",
+   "q": "What is 45% of 520?",
+   "o": [
+    "224",
+    "254",
+    "244",
+    "234"
+   ],
+   "a": 3,
+   "e": "45/100 x 520 = 234."
+  },
+  {
+   "s": "aptitude",
+   "t": "Percentages",
+   "d": "Easy",
+   "q": "What is 8% of 250?",
+   "o": [
+    "10",
+    "30",
+    "20",
+    "40"
+   ],
+   "a": 2,
+   "e": "8/100 x 250 = 20."
+  },
+  {
+   "s": "aptitude",
+   "t": "Profit and Loss",
+   "d": "Easy",
+   "q": "An article costs 800 and is sold at 25% profit. What is the selling price?",
+   "o": [
+    "1100",
+    "1050",
+    "1000",
+    "960"
+   ],
+   "a": 2,
+   "e": "SP = 800 x 125/100 = 1000."
+  },
+  {
+   "s": "aptitude",
+   "t": "Profit and Loss",
+   "d": "Easy",
+   "q": "An article costs 1200 and is sold at 15% profit. What is the selling price?",
+   "o": [
+    "1380",
+    "1480",
+    "1430",
+    "1340"
+   ],
+   "a": 0,
+   "e": "SP = 1200 x 115/100 = 1380."
+  },
+  {
+   "s": "aptitude",
+   "t": "Profit and Loss",
+   "d": "Easy",
+   "q": "An article costs 640 and is sold at 25% profit. What is the selling price?",
+   "o": [
+    "850",
+    "800",
+    "760",
+    "900"
+   ],
+   "a": 1,
+   "e": "SP = 640 x 125/100 = 800."
+  },
+  {
+   "s": "aptitude",
+   "t": "Profit and Loss",
+   "d": "Easy",
+   "q": "An article costs 2500 and is sold at 12% profit. What is the selling price?",
+   "o": [
+    "2900",
+    "2850",
+    "2800",
+    "2760"
+   ],
+   "a": 2,
+   "e": "SP = 2500 x 112/100 = 2800."
+  },
+  {
+   "s": "aptitude",
+   "t": "Simple Interest",
+   "d": "Easy",
+   "q": "Find the simple interest on 5000 at 8% per annum for 3 years.",
+   "o": [
+    "1500",
+    "1200",
+    "1300",
+    "1050"
+   ],
+   "a": 1,
+   "e": "SI = 5000 x 8 x 3 / 100 = 1200."
+  },
+  {
+   "s": "aptitude",
+   "t": "Simple Interest",
+   "d": "Easy",
+   "q": "Find the simple interest on 12000 at 5% per annum for 2 years.",
+   "o": [
+    "1500",
+    "1300",
+    "1200",
+    "1050"
+   ],
+   "a": 2,
+   "e": "SI = 12000 x 5 x 2 / 100 = 1200."
+  },
+  {
+   "s": "aptitude",
+   "t": "Simple Interest",
+   "d": "Easy",
+   "q": "Find the simple interest on 7500 at 6% per annum for 4 years.",
+   "o": [
+    "1800",
+    "2100",
+    "1900",
+    "1650"
+   ],
+   "a": 0,
+   "e": "SI = 7500 x 6 x 4 / 100 = 1800."
+  },
+  {
+   "s": "aptitude",
+   "t": "Simple Interest",
+   "d": "Easy",
+   "q": "Find the simple interest on 20000 at 7% per annum for 2 years.",
+   "o": [
+    "3100",
+    "2650",
+    "2900",
+    "2800"
+   ],
+   "a": 3,
+   "e": "SI = 20000 x 7 x 2 / 100 = 2800."
+  },
+  {
+   "s": "aptitude",
+   "t": "Compound Interest",
+   "d": "Medium",
+   "q": "Find the compound interest on 10000 at 10% per annum for 2 years, compounded yearly.",
+   "o": [
+    "2300",
+    "2200",
+    "2000",
+    "2100"
+   ],
+   "a": 3,
+   "e": "A = 10000 x (1+10/100)^2 = 12100; CI = 12100 - 10000 = 2100."
+  },
+  {
+   "s": "aptitude",
+   "t": "Compound Interest",
+   "d": "Medium",
+   "q": "Find the compound interest on 20000 at 10% per annum for 2 years, compounded yearly.",
+   "o": [
+    "4200",
+    "4100",
+    "4300",
+    "4400"
+   ],
+   "a": 0,
+   "e": "A = 20000 x (1+10/100)^2 = 24200; CI = 24200 - 20000 = 4200."
+  },
+  {
+   "s": "aptitude",
+   "t": "Compound Interest",
+   "d": "Medium",
+   "q": "Find the compound interest on 5000 at 20% per annum for 2 years, compounded yearly.",
+   "o": [
+    "2200",
+    "2100",
+    "2300",
+    "2400"
+   ],
+   "a": 0,
+   "e": "A = 5000 x (1+20/100)^2 = 7200; CI = 7200 - 5000 = 2200."
+  },
+  {
+   "s": "aptitude",
+   "t": "Compound Interest",
+   "d": "Medium",
+   "q": "Find the compound interest on 40000 at 5% per annum for 2 years, compounded yearly.",
+   "o": [
+    "4000",
+    "4300",
+    "4200",
+    "4100"
+   ],
+   "a": 3,
+   "e": "A = 40000 x (1+5/100)^2 = 44100; CI = 44100 - 40000 = 4100."
+  },
+  {
+   "s": "aptitude",
+   "t": "Time and Work",
+   "d": "Medium",
+   "q": "A can complete a job in 12 days and B in 24 days. In how many days will they finish it together?",
+   "o": [
+    "9",
+    "7",
+    "8",
+    "10"
+   ],
+   "a": 2,
+   "e": "Together = (12 x 24)/(12+24) = 8 days."
+  },
+  {
+   "s": "aptitude",
+   "t": "Time and Work",
+   "d": "Medium",
+   "q": "A can complete a job in 10 days and B in 15 days. In how many days will they finish it together?",
+   "o": [
+    "5",
+    "6",
+    "8",
+    "7"
+   ],
+   "a": 1,
+   "e": "Together = (10 x 15)/(10+15) = 6 days."
+  },
+  {
+   "s": "aptitude",
+   "t": "Time and Work",
+   "d": "Medium",
+   "q": "A can complete a job in 20 days and B in 30 days. In how many days will they finish it together?",
+   "o": [
+    "14",
+    "11",
+    "12",
+    "13"
+   ],
+   "a": 2,
+   "e": "Together = (20 x 30)/(20+30) = 12 days."
+  },
+  {
+   "s": "aptitude",
+   "t": "Time and Work",
+   "d": "Medium",
+   "q": "A can complete a job in 15 days and B in 10 days. In how many days will they finish it together?",
+   "o": [
+    "6",
+    "8",
+    "5",
+    "7"
+   ],
+   "a": 0,
+   "e": "Together = (15 x 10)/(15+10) = 6 days."
+  },
+  {
+   "s": "aptitude",
+   "t": "Time and Work",
+   "d": "Medium",
+   "q": "A can complete a job in 6 days and B in 3 days. In how many days will they finish it together?",
+   "o": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "a": 0,
+   "e": "Together = (6 x 3)/(6+3) = 2 days."
+  },
+  {
+   "s": "aptitude",
+   "t": "Time and Work",
+   "d": "Medium",
+   "q": "A can complete a job in 30 days and B in 45 days. In how many days will they finish it together?",
+   "o": [
+    "18",
+    "20",
+    "19",
+    "17"
+   ],
+   "a": 0,
+   "e": "Together = (30 x 45)/(30+45) = 18 days."
+  },
+  {
+   "s": "aptitude",
+   "t": "Problems on Trains",
+   "d": "Medium",
+   "q": "A train 150 m long runs at 54 km/h. How many seconds does it take to cross a pole?",
+   "o": [
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   "a": 1,
+   "e": "Speed = 54 x 5/18 m/s, so time = 150 / (54 x 5/18) = 10 s."
+  },
+  {
+   "s": "aptitude",
+   "t": "Problems on Trains",
+   "d": "Medium",
+   "q": "A train 200 m long runs at 72 km/h. How many seconds does it take to cross a pole?",
+   "o": [
+    "14",
+    "10",
+    "12",
+    "8"
+   ],
+   "a": 1,
+   "e": "Speed = 72 x 5/18 m/s, so time = 200 / (72 x 5/18) = 10 s."
+  },
+  {
+   "s": "aptitude",
+   "t": "Problems on Trains",
+   "d": "Medium",
+   "q": "A train 120 m long runs at 36 km/h. How many seconds does it take to cross a pole?",
+   "o": [
+    "10",
+    "14",
+    "16",
+    "12"
+   ],
+   "a": 3,
+   "e": "Speed = 36 x 5/18 m/s, so time = 120 / (36 x 5/18) = 12 s."
+  },
+  {
+   "s": "aptitude",
+   "t": "Problems on Trains",
+   "d": "Medium",
+   "q": "A train 300 m long runs at 90 km/h. How many seconds does it take to cross a pole?",
+   "o": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "a": 1,
+   "e": "Speed = 90 x 5/18 m/s, so time = 300 / (90 x 5/18) = 12 s."
+  },
+  {
+   "s": "aptitude",
+   "t": "Speed, Time and Distance",
+   "d": "Easy",
+   "q": "A vehicle covers 180 km in 3 hours. What is its average speed in km/h?",
+   "o": [
+    "60",
+    "65",
+    "70",
+    "55"
+   ],
+   "a": 0,
+   "e": "Speed = 180/3 = 60 km/h."
+  },
+  {
+   "s": "aptitude",
+   "t": "Speed, Time and Distance",
+   "d": "Easy",
+   "q": "A vehicle covers 240 km in 4 hours. What is its average speed in km/h?",
+   "o": [
+    "60",
+    "65",
+    "55",
+    "70"
+   ],
+   "a": 0,
+   "e": "Speed = 240/4 = 60 km/h."
+  },
+  {
+   "s": "aptitude",
+   "t": "Speed, Time and Distance",
+   "d": "Easy",
+   "q": "A vehicle covers 300 km in 5 hours. What is its average speed in km/h?",
+   "o": [
+    "65",
+    "60",
+    "55",
+    "70"
+   ],
+   "a": 1,
+   "e": "Speed = 300/5 = 60 km/h."
+  },
+  {
+   "s": "aptitude",
+   "t": "Speed, Time and Distance",
+   "d": "Easy",
+   "q": "A vehicle covers 150 km in 2 hours. What is its average speed in km/h?",
+   "o": [
+    "75",
+    "85",
+    "80",
+    "70"
+   ],
+   "a": 0,
+   "e": "Speed = 150/2 = 75 km/h."
+  },
+  {
+   "s": "aptitude",
+   "t": "Average",
+   "d": "Easy",
+   "q": "Find the average of 12, 18, 24, 30, 36.",
+   "o": [
+    "28",
+    "22",
+    "26",
+    "24"
+   ],
+   "a": 3,
+   "e": "Sum = 120, count = 5, average = 24."
+  },
+  {
+   "s": "aptitude",
+   "t": "Average",
+   "d": "Easy",
+   "q": "Find the average of 45, 55, 65, 75.",
+   "o": [
+    "58",
+    "62",
+    "60",
+    "64"
+   ],
+   "a": 2,
+   "e": "Sum = 240, count = 4, average = 60."
+  },
+  {
+   "s": "aptitude",
+   "t": "Average",
+   "d": "Easy",
+   "q": "Find the average of 8, 12, 16, 20, 24, 28.",
+   "o": [
+    "16",
+    "20",
+    "18",
+    "22"
+   ],
+   "a": 2,
+   "e": "Sum = 108, count = 6, average = 18."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ratio and Proportion",
+   "d": "Medium",
+   "q": "Divide 360 in the ratio 4:5. What is the smaller share?",
+   "o": [
+    "150",
+    "160",
+    "170",
+    "180"
+   ],
+   "a": 1,
+   "e": "Parts = 9; smaller share = 360 x 4/9 = 160."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ratio and Proportion",
+   "d": "Medium",
+   "q": "Divide 450 in the ratio 2:3. What is the smaller share?",
+   "o": [
+    "180",
+    "200",
+    "170",
+    "190"
+   ],
+   "a": 0,
+   "e": "Parts = 5; smaller share = 450 x 2/5 = 180."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ratio and Proportion",
+   "d": "Medium",
+   "q": "Divide 840 in the ratio 3:4. What is the smaller share?",
+   "o": [
+    "350",
+    "360",
+    "380",
+    "370"
+   ],
+   "a": 1,
+   "e": "Parts = 7; smaller share = 840 x 3/7 = 360."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ratio and Proportion",
+   "d": "Medium",
+   "q": "Divide 600 in the ratio 7:8. What is the smaller share?",
+   "o": [
+    "270",
+    "290",
+    "300",
+    "280"
+   ],
+   "a": 3,
+   "e": "Parts = 15; smaller share = 600 x 7/15 = 280."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ages",
+   "d": "Medium",
+   "q": "A father is 3 times as old as his son. The sum of their ages is 48 years. What is the son's age?",
+   "o": [
+    "14",
+    "15",
+    "10",
+    "12"
+   ],
+   "a": 3,
+   "e": "Son = x, father = 3x, so 4x = 48 and x = 12."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ages",
+   "d": "Medium",
+   "q": "A father is 4 times as old as his son. The sum of their ages is 60 years. What is the son's age?",
+   "o": [
+    "15",
+    "10",
+    "12",
+    "14"
+   ],
+   "a": 2,
+   "e": "Son = x, father = 4x, so 5x = 60 and x = 12."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ages",
+   "d": "Medium",
+   "q": "A father is 4 times as old as his son. The sum of their ages is 40 years. What is the son's age?",
+   "o": [
+    "8",
+    "10",
+    "11",
+    "6"
+   ],
+   "a": 0,
+   "e": "Son = x, father = 4x, so 5x = 40 and x = 8."
+  },
+  {
+   "s": "aptitude",
+   "t": "Ages",
+   "d": "Medium",
+   "q": "A father is 3 times as old as his son. The sum of their ages is 72 years. What is the son's age?",
+   "o": [
+    "16",
+    "21",
+    "18",
+    "20"
+   ],
+   "a": 2,
+   "e": "Son = x, father = 3x, so 4x = 72 and x = 18."
+  },
+  {
+   "s": "aptitude",
+   "t": "Permutation and Combination",
+   "d": "Hard",
+   "q": "In how many ways can 2 members be chosen from 5 people?",
+   "o": [
+    "12",
+    "10",
+    "9",
+    "15"
+   ],
+   "a": 1,
+   "e": "C(5,2) = 5!/(2! x 3!) = 10."
+  },
+  {
+   "s": "aptitude",
+   "t": "Permutation and Combination",
+   "d": "Hard",
+   "q": "In how many ways can 3 members be chosen from 6 people?",
+   "o": [
+    "19",
+    "20",
+    "25",
+    "22"
+   ],
+   "a": 1,
+   "e": "C(6,3) = 6!/(3! x 3!) = 20."
+  },
+  {
+   "s": "aptitude",
+   "t": "Permutation and Combination",
+   "d": "Hard",
+   "q": "In how many ways can 2 members be chosen from 7 people?",
+   "o": [
+    "26",
+    "23",
+    "21",
+    "20"
+   ],
+   "a": 2,
+   "e": "C(7,2) = 7!/(2! x 5!) = 21."
+  },
+  {
+   "s": "aptitude",
+   "t": "Permutation and Combination",
+   "d": "Hard",
+   "q": "In how many ways can 3 members be chosen from 8 people?",
+   "o": [
+    "55",
+    "61",
+    "56",
+    "58"
+   ],
+   "a": 2,
+   "e": "C(8,3) = 8!/(3! x 5!) = 56."
+  },
+  {
+   "s": "aptitude",
+   "t": "Permutation and Combination",
+   "d": "Hard",
+   "q": "In how many ways can 2 members be chosen from 10 people?",
+   "o": [
+    "44",
+    "45",
+    "47",
+    "50"
+   ],
+   "a": 1,
+   "e": "C(10,2) = 10!/(2! x 8!) = 45."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the smaller angle between the clock hands at 2:00?",
+   "o": [
+    "30",
+    "60",
+    "120",
+    "90"
+   ],
+   "a": 1,
+   "e": "30 x 2 = 60 degrees; smaller angle = 60 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the smaller angle between the clock hands at 4:00?",
+   "o": [
+    "90",
+    "180",
+    "150",
+    "120"
+   ],
+   "a": 3,
+   "e": "30 x 4 = 120 degrees; smaller angle = 120 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the smaller angle between the clock hands at 5:00?",
+   "o": [
+    "210",
+    "120",
+    "180",
+    "150"
+   ],
+   "a": 3,
+   "e": "30 x 5 = 150 degrees; smaller angle = 150 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the smaller angle between the clock hands at 8:00?",
+   "o": [
+    "90",
+    "150",
+    "180",
+    "120"
+   ],
+   "a": 3,
+   "e": "30 x 8 = 240 degrees; smaller angle = 120 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the smaller angle between the clock hands at 9:00?",
+   "o": [
+    "90",
+    "120",
+    "150",
+    "60"
+   ],
+   "a": 0,
+   "e": "30 x 9 = 270 degrees; smaller angle = 90 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Clocks",
+   "d": "Medium",
+   "q": "What is the smaller angle between the clock hands at 10:00?",
+   "o": [
+    "30",
+    "60",
+    "90",
+    "120"
+   ],
+   "a": 1,
+   "e": "30 x 10 = 300 degrees; smaller angle = 60 degrees."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Easy",
+   "q": "Find the next number: 3, 7, 11, 15, 19, ?",
+   "o": [
+    "22",
+    "23",
+    "24",
+    "25"
+   ],
+   "a": 1,
+   "e": "The common difference is 4, so the next term is 19 + 4 = 23."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Easy",
+   "q": "Find the next number: 5, 11, 17, 23, 29, ?",
+   "o": [
+    "37",
+    "35",
+    "34",
+    "36"
+   ],
+   "a": 1,
+   "e": "The common difference is 6, so the next term is 29 + 6 = 35."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Easy",
+   "q": "Find the next number: 2, 9, 16, 23, 30, ?",
+   "o": [
+    "37",
+    "38",
+    "36",
+    "39"
+   ],
+   "a": 0,
+   "e": "The common difference is 7, so the next term is 30 + 7 = 37."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Easy",
+   "q": "Find the next number: 10, 15, 20, 25, 30, ?",
+   "o": [
+    "36",
+    "35",
+    "34",
+    "37"
+   ],
+   "a": 1,
+   "e": "The common difference is 5, so the next term is 30 + 5 = 35."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Easy",
+   "q": "Find the next number: 7, 16, 25, 34, 43, ?",
+   "o": [
+    "54",
+    "53",
+    "51",
+    "52"
+   ],
+   "a": 3,
+   "e": "The common difference is 9, so the next term is 43 + 9 = 52."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Medium",
+   "q": "Find the next number: 2, 4, 8, 16, 32, ?",
+   "o": [
+    "66",
+    "62",
+    "128",
+    "64"
+   ],
+   "a": 3,
+   "e": "Each term is multiplied by 2, so the next term is 64."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Medium",
+   "q": "Find the next number: 3, 9, 27, 81, 243, ?",
+   "o": [
+    "732",
+    "1458",
+    "726",
+    "729"
+   ],
+   "a": 3,
+   "e": "Each term is multiplied by 3, so the next term is 729."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Medium",
+   "q": "Find the next number: 1, 4, 16, 64, 256, ?",
+   "o": [
+    "1028",
+    "1024",
+    "1020",
+    "2048"
+   ],
+   "a": 1,
+   "e": "Each term is multiplied by 4, so the next term is 1024."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Number Series",
+   "d": "Medium",
+   "q": "Find the next number: 5, 10, 20, 40, 80, ?",
+   "o": [
+    "162",
+    "160",
+    "158",
+    "320"
+   ],
+   "a": 1,
+   "e": "Each term is multiplied by 2, so the next term is 160."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Alphabet Series",
+   "d": "Easy",
+   "q": "What is the opposite letter of B in the alphabet (A and Z are opposite)?",
+   "o": [
+    "A",
+    "Y",
+    "X",
+    "Z"
+   ],
+   "a": 1,
+   "e": "B is at position 2; the opposite letter is at 27 - 2 = 25, which is Y."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Alphabet Series",
+   "d": "Easy",
+   "q": "What is the opposite letter of F in the alphabet (A and Z are opposite)?",
+   "o": [
+    "W",
+    "T",
+    "U",
+    "V"
+   ],
+   "a": 2,
+   "e": "F is at position 6; the opposite letter is at 27 - 6 = 21, which is U."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Alphabet Series",
+   "d": "Easy",
+   "q": "What is the opposite letter of K in the alphabet (A and Z are opposite)?",
+   "o": [
+    "P",
+    "O",
+    "Q",
+    "R"
+   ],
+   "a": 0,
+   "e": "K is at position 11; the opposite letter is at 27 - 11 = 16, which is P."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Alphabet Series",
+   "d": "Easy",
+   "q": "What is the opposite letter of M in the alphabet (A and Z are opposite)?",
+   "o": [
+    "M",
+    "O",
+    "N",
+    "P"
+   ],
+   "a": 2,
+   "e": "M is at position 13; the opposite letter is at 27 - 13 = 14, which is N."
+  },
+  {
+   "s": "logical-reasoning",
+   "t": "Alphabet Series",
+   "d": "Easy",
+   "q": "What is the opposite letter of P in the alphabet (A and Z are opposite)?",
+   "o": [
+    "M",
+    "L",
+    "K",
+    "J"
+   ],
+   "a": 2,
+   "e": "P is at position 16; the opposite letter is at 27 - 16 = 11, which is K."
+  }
+ ],
+ "problems": [
+  {
+   "title": "Sum of Two Numbers",
+   "description": "Read two integers from one line and print their sum.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        // TODO: print a + b\n    }\n}\n",
+   "sampleInput": "3 4",
+   "sampleOutput": "7",
+   "tests": [
+    {
+     "input": "3 4",
+     "output": "7"
+    },
+    {
+     "input": "-5 12",
+     "output": "7"
+    },
+    {
+     "input": "1000 2000",
+     "output": "3000"
+    },
+    {
+     "input": "0 0",
+     "output": "0"
+    }
+   ]
+  },
+  {
+   "title": "Even or Odd",
+   "description": "Read an integer n. Print EVEN if it is even, otherwise print ODD.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO: print EVEN or ODD\n    }\n}\n",
+   "sampleInput": "7",
+   "sampleOutput": "ODD",
+   "tests": [
+    {
+     "input": "7",
+     "output": "ODD"
+    },
+    {
+     "input": "10",
+     "output": "EVEN"
+    },
+    {
+     "input": "0",
+     "output": "EVEN"
+    },
+    {
+     "input": "-3",
+     "output": "ODD"
+    }
+   ]
+  },
+  {
+   "title": "Factorial",
+   "description": "Read n (0 <= n <= 20). Print n! as a number.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long result = 1;\n        // TODO: compute n!\n        System.out.println(result);\n    }\n}\n",
+   "sampleInput": "5",
+   "sampleOutput": "120",
+   "tests": [
+    {
+     "input": "5",
+     "output": "120"
+    },
+    {
+     "input": "0",
+     "output": "1"
+    },
+    {
+     "input": "1",
+     "output": "1"
+    },
+    {
+     "input": "10",
+     "output": "3628800"
+    },
+    {
+     "input": "20",
+     "output": "2432902008176640000"
+    }
+   ]
+  },
+  {
+   "title": "Reverse a String",
+   "description": "Read a single word and print it reversed.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // TODO: print the reversed string\n    }\n}\n",
+   "sampleInput": "hello",
+   "sampleOutput": "olleh",
+   "tests": [
+    {
+     "input": "hello",
+     "output": "olleh"
+    },
+    {
+     "input": "a",
+     "output": "a"
+    },
+    {
+     "input": "racecar",
+     "output": "racecar"
+    },
+    {
+     "input": "CuriousFreaks",
+     "output": "skaerFsuoiruC"
+    }
+   ]
+  },
+  {
+   "title": "Palindrome Check",
+   "description": "Read a word. Print YES if it reads the same forwards and backwards, otherwise NO.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // TODO: print YES or NO\n    }\n}\n",
+   "sampleInput": "madam",
+   "sampleOutput": "YES",
+   "tests": [
+    {
+     "input": "madam",
+     "output": "YES"
+    },
+    {
+     "input": "hello",
+     "output": "NO"
+    },
+    {
+     "input": "a",
+     "output": "YES"
+    },
+    {
+     "input": "noon",
+     "output": "YES"
+    },
+    {
+     "input": "abca",
+     "output": "NO"
+    }
+   ]
+  },
+  {
+   "title": "Nth Fibonacci Number",
+   "description": "Read n (1 <= n <= 40). Print the nth Fibonacci number where F(1)=1 and F(2)=1.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO: print F(n)\n    }\n}\n",
+   "sampleInput": "6",
+   "sampleOutput": "8",
+   "tests": [
+    {
+     "input": "1",
+     "output": "1"
+    },
+    {
+     "input": "2",
+     "output": "1"
+    },
+    {
+     "input": "6",
+     "output": "8"
+    },
+    {
+     "input": "10",
+     "output": "55"
+    },
+    {
+     "input": "40",
+     "output": "102334155"
+    }
+   ]
+  },
+  {
+   "title": "Prime Check",
+   "description": "Read n. Print YES if n is a prime number, otherwise NO.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO: print YES or NO\n    }\n}\n",
+   "sampleInput": "13",
+   "sampleOutput": "YES",
+   "tests": [
+    {
+     "input": "13",
+     "output": "YES"
+    },
+    {
+     "input": "1",
+     "output": "NO"
+    },
+    {
+     "input": "2",
+     "output": "YES"
+    },
+    {
+     "input": "15",
+     "output": "NO"
+    },
+    {
+     "input": "97",
+     "output": "YES"
+    },
+    {
+     "input": "100",
+     "output": "NO"
+    }
+   ]
+  },
+  {
+   "title": "Largest in Array",
+   "description": "The first line has n, the second line has n integers. Print the largest.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        // TODO: print the maximum\n    }\n}\n",
+   "sampleInput": "5\n3 9 2 7 4",
+   "sampleOutput": "9",
+   "tests": [
+    {
+     "input": "5\n3 9 2 7 4",
+     "output": "9"
+    },
+    {
+     "input": "3\n-5 -2 -9",
+     "output": "-2"
+    },
+    {
+     "input": "1\n42",
+     "output": "42"
+    },
+    {
+     "input": "4\n1 1 1 1",
+     "output": "1"
+    }
+   ]
+  },
+  {
+   "title": "Count Vowels",
+   "description": "Read a word and print how many vowels (a, e, i, o, u, in either case) it contains.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // TODO: count vowels\n    }\n}\n",
+   "sampleInput": "education",
+   "sampleOutput": "5",
+   "tests": [
+    {
+     "input": "education",
+     "output": "5"
+    },
+    {
+     "input": "rhythm",
+     "output": "0"
+    },
+    {
+     "input": "AEIOU",
+     "output": "5"
+    },
+    {
+     "input": "Java",
+     "output": "2"
+    }
+   ]
+  },
+  {
+   "title": "FizzBuzz",
+   "description": "Read n. For each number from 1 to n print Fizz if divisible by 3, Buzz if divisible by 5, FizzBuzz if divisible by both, otherwise the number. One per line.",
+   "difficulty": "Easy",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO: print the FizzBuzz sequence\n    }\n}\n",
+   "sampleInput": "5",
+   "sampleOutput": "1\n2\nFizz\n4\nBuzz",
+   "tests": [
+    {
+     "input": "5",
+     "output": "1\n2\nFizz\n4\nBuzz"
+    },
+    {
+     "input": "15",
+     "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+    },
+    {
+     "input": "1",
+     "output": "1"
+    }
+   ]
+  },
+  {
+   "title": "Second Largest Element",
+   "description": "The first line has n (n >= 2), the second has n integers. Print the second largest distinct value (it is guaranteed to exist).",
+   "difficulty": "Medium",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        // TODO: print the second largest distinct value\n    }\n}\n",
+   "sampleInput": "5\n4 9 9 2 7",
+   "sampleOutput": "7",
+   "tests": [
+    {
+     "input": "5\n4 9 9 2 7",
+     "output": "7"
+    },
+    {
+     "input": "2\n1 2",
+     "output": "1"
+    },
+    {
+     "input": "4\n10 20 30 40",
+     "output": "30"
+    },
+    {
+     "input": "3\n5 5 3",
+     "output": "3"
+    }
+   ]
+  },
+  {
+   "title": "Valid Parentheses",
+   "description": "Read a string made of the characters ()[]{} . Print YES if the brackets are balanced, otherwise NO.",
+   "difficulty": "Medium",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.next();\n        // TODO: print YES or NO\n    }\n}\n",
+   "sampleInput": "{[()]}",
+   "sampleOutput": "YES",
+   "tests": [
+    {
+     "input": "{[()]}",
+     "output": "YES"
+    },
+    {
+     "input": "(]",
+     "output": "NO"
+    },
+    {
+     "input": "((",
+     "output": "NO"
+    },
+    {
+     "input": "()[]{}",
+     "output": "YES"
+    },
+    {
+     "input": "([)]",
+     "output": "NO"
+    }
+   ]
+  },
+  {
+   "title": "Maximum Subarray Sum",
+   "description": "The first line has n, the second has n integers. Print the largest sum of a contiguous subarray.",
+   "difficulty": "Medium",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        // TODO: print the maximum subarray sum\n    }\n}\n",
+   "sampleInput": "5\n-2 1 -3 4 -1",
+   "sampleOutput": "4",
+   "tests": [
+    {
+     "input": "5\n-2 1 -3 4 -1",
+     "output": "4"
+    },
+    {
+     "input": "3\n1 2 3",
+     "output": "6"
+    },
+    {
+     "input": "3\n-5 -1 -8",
+     "output": "-1"
+    },
+    {
+     "input": "5\n5 -2 5 -10 7",
+     "output": "8"
+    }
+   ]
+  },
+  {
+   "title": "Longest Increasing Subsequence",
+   "description": "The first line has n, the second has n integers. Print the length of the longest strictly increasing subsequence.",
+   "difficulty": "Hard",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        // TODO: print the LIS length\n    }\n}\n",
+   "sampleInput": "6\n10 9 2 5 3 7",
+   "sampleOutput": "3",
+   "tests": [
+    {
+     "input": "6\n10 9 2 5 3 7",
+     "output": "3"
+    },
+    {
+     "input": "4\n1 2 3 4",
+     "output": "4"
+    },
+    {
+     "input": "5\n5 4 3 2 1",
+     "output": "1"
+    },
+    {
+     "input": "10\n0 8 4 12 2 10 6 14 1 9",
+     "output": "4"
+    }
+   ]
+  },
+  {
+   "title": "Minimum Coins",
+   "description": "The first line has the number of coin types k and the amount, the second has the k coin values. Print the minimum number of coins needed to make the amount, or -1 if impossible.",
+   "difficulty": "Hard",
+   "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int k = sc.nextInt();\n        int amount = sc.nextInt();\n        int[] coins = new int[k];\n        for (int i = 0; i < k; i++) coins[i] = sc.nextInt();\n        // TODO: print the minimum number of coins or -1\n    }\n}\n",
+   "sampleInput": "3 11\n1 2 5",
+   "sampleOutput": "3",
+   "tests": [
+    {
+     "input": "3 11\n1 2 5",
+     "output": "3"
+    },
+    {
+     "input": "1 3\n2",
+     "output": "-1"
+    },
+    {
+     "input": "3 6\n1 3 4",
+     "output": "2"
+    },
+    {
+     "input": "2 20\n5 10",
+     "output": "2"
+    }
+   ]
+  }
+ ],
+ "interview": [
+  {
+   "c": "Technical",
+   "q": "What is the difference between an abstract class and an interface in Java?",
+   "a": "An abstract class can have state (fields), constructors and both abstract and concrete methods, and a class can extend only one. An interface defines a contract that many classes can implement; since Java 8 it can also have default methods. Use an abstract class for shared code in related classes and an interface for a capability that unrelated classes can offer."
+  },
+  {
+   "c": "Java",
+   "q": "What is the difference between JDK, JRE and JVM?",
+   "a": "The JVM executes bytecode. The JRE is the JVM plus the standard libraries needed to run programs. The JDK is the JRE plus development tools such as the compiler (javac)."
+  },
+  {
+   "c": "Java",
+   "q": "Why is String immutable in Java?",
+   "a": "Immutability makes strings thread-safe, allows the string pool to share instances safely, makes hashCode caching possible and improves security for values such as file paths and class names."
+  },
+  {
+   "c": "Java",
+   "q": "Explain the difference between == and equals().",
+   "a": "== compares references for objects (or values for primitives). equals() compares logical content when the class overrides it, as String does."
+  },
+  {
+   "c": "Java",
+   "q": "How does a HashMap work internally?",
+   "a": "It computes the key's hashCode to choose a bucket in an array. Entries with the same bucket are chained (a linked list or tree in recent Java versions). On lookup, the bucket is found by hash and keys are compared with equals()."
+  },
+  {
+   "c": "Java",
+   "q": "What is the difference between ArrayList and LinkedList?",
+   "a": "ArrayList uses a dynamic array so random access is O(1) but inserting in the middle is O(n). LinkedList uses nodes so insertion and deletion at known positions are O(1) but access by index is O(n)."
+  },
+  {
+   "c": "Java",
+   "q": "What is the difference between checked and unchecked exceptions?",
+   "a": "Checked exceptions (such as IOException) are verified at compile time and must be handled or declared. Unchecked exceptions (RuntimeException subclasses such as NullPointerException) occur at run time and need not be declared."
+  },
+  {
+   "c": "SQL",
+   "q": "What is the difference between DELETE, TRUNCATE and DROP?",
+   "a": "DELETE removes selected rows and can be rolled back. TRUNCATE removes all rows quickly and keeps the table structure. DROP removes the whole table including its structure."
+  },
+  {
+   "c": "SQL",
+   "q": "What is the difference between WHERE and HAVING?",
+   "a": "WHERE filters rows before grouping and cannot use aggregate functions. HAVING filters groups after GROUP BY and can use aggregates."
+  },
+  {
+   "c": "SQL",
+   "q": "How do you find the second highest salary?",
+   "a": "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees); An alternative is ORDER BY salary DESC LIMIT 1 OFFSET 1 (use DISTINCT if duplicates are possible)."
+  },
+  {
+   "c": "SQL",
+   "q": "What is normalization and why is it used?",
+   "a": "Normalization organises tables to reduce redundancy and avoid update, insert and delete anomalies. Common forms are 1NF, 2NF, 3NF and BCNF. Sometimes tables are denormalised on purpose for read performance."
+  },
+  {
+   "c": "SQL",
+   "q": "Explain ACID properties.",
+   "a": "Atomicity: a transaction is all or nothing. Consistency: it moves the database from one valid state to another. Isolation: concurrent transactions do not interfere. Durability: committed changes persist even after a crash."
+  },
+  {
+   "c": "Technical",
+   "q": "What is the difference between a process and a thread?",
+   "a": "A process is an independent program in execution with its own memory. A thread is a lightweight unit within a process that shares the process's memory and resources, so creating and switching threads is cheaper."
+  },
+  {
+   "c": "Technical",
+   "q": "What are the four conditions for a deadlock?",
+   "a": "Mutual exclusion, hold and wait, no preemption and circular wait. All four must hold at the same time."
+  },
+  {
+   "c": "Technical",
+   "q": "Explain the OSI model briefly.",
+   "a": "It divides networking into seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application. Each layer provides services to the layer above and uses the layer below."
+  },
+  {
+   "c": "Technical",
+   "q": "What happens when you type a URL in a browser and press Enter?",
+   "a": "The browser resolves the domain through DNS, opens a TCP connection (and TLS for HTTPS) to the server, sends an HTTP request, receives the response and renders the page."
+  },
+  {
+   "c": "Technical",
+   "q": "Explain the four pillars of OOP with examples.",
+   "a": "Encapsulation: private data with public methods (a BankAccount balance). Inheritance: a class reuses another (Dog extends Animal). Polymorphism: the same call behaves differently (overriding area()). Abstraction: hiding details behind an interface (a Payment interface)."
+  },
+  {
+   "c": "Technical",
+   "q": "What is the time complexity of common sorting algorithms?",
+   "a": "Bubble, selection and insertion sort: O(n^2) in the worst case. Merge sort: O(n log n). Quick sort: O(n log n) on average, O(n^2) worst case. Heap sort: O(n log n)."
+  },
+  {
+   "c": "Technical",
+   "q": "What is the difference between stack and queue?",
+   "a": "A stack is LIFO (last in, first out) with push and pop at one end. A queue is FIFO (first in, first out) with insertion at the rear and removal at the front."
+  },
+  {
+   "c": "Technical",
+   "q": "What is a REST API?",
+   "a": "A REST API exposes resources over HTTP using methods such as GET, POST, PUT and DELETE, usually exchanging JSON. It is stateless: each request carries all the information needed."
+  },
+  {
+   "c": "HR",
+   "q": "Tell me about yourself.",
+   "a": "Sample: \"I am a final-year computer science student. I enjoy building web applications; my main project is a learning platform using Java, Spring Boot and MySQL. I am strong in problem solving and I am looking for a software role where I can learn and contribute to real products.\""
+  },
+  {
+   "c": "HR",
+   "q": "What are your strengths?",
+   "a": "Sample: \"I learn quickly and I am consistent. For example, I improved my Java skills by solving one problem daily for three months and then built a project using what I learned.\""
+  },
+  {
+   "c": "HR",
+   "q": "What is your weakness?",
+   "a": "Sample: \"I used to hesitate to speak in team discussions. I now prepare my points in advance and have presented in two seminars, which has improved my confidence.\""
+  },
+  {
+   "c": "HR",
+   "q": "Why should we hire you?",
+   "a": "Sample: \"I have the fundamentals for this role, I have built projects that show I can deliver, and I adapt quickly to new tools. I will take responsibility for my work and keep learning.\""
+  },
+  {
+   "c": "HR",
+   "q": "Where do you see yourself in five years?",
+   "a": "Sample: \"I see myself as a skilled engineer who has contributed to important projects and is ready to take more responsibility, ideally growing within this company.\""
+  },
+  {
+   "c": "HR",
+   "q": "Describe a conflict in a team and how you handled it.",
+   "a": "Use STAR. Sample: \"In our project team two members disagreed on the database design (Situation). I was responsible for the final module (Task). I suggested comparing both designs on query examples and we chose the one that fit the requirements (Action). We finished on time and learned to decide with evidence (Result).\""
+  },
+  {
+   "c": "HR",
+   "q": "Are you willing to relocate or work in shifts?",
+   "a": "Sample: \"Yes. I am flexible about location and timing, and I see it as a chance to learn from different teams.\""
+  },
+  {
+   "c": "HR",
+   "q": "Do you have any questions for us?",
+   "a": "Always ask one or two: \"What does the training programme look like for freshers?\" or \"What kind of projects would I work on in the first year?\" Avoid asking only about salary or leave."
+  },
+  {
+   "c": "Aptitude",
+   "q": "A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?",
+   "a": "Speed = 150 / 10 = 15 m/s. Convert to km/h: 15 x 18 / 5 = 54 km/h."
+  },
+  {
+   "c": "Aptitude",
+   "q": "A and B can finish a job in 12 and 24 days. In how many days together?",
+   "a": "Together = (12 x 24) / (12 + 24) = 288 / 36 = 8 days."
+  },
+  {
+   "c": "Aptitude",
+   "q": "What is the compound interest on 10,000 at 10% per year for 2 years?",
+   "a": "Amount = 10000 x 1.1 x 1.1 = 12100, so the compound interest is 2100."
+  },
+  {
+   "c": "Aptitude",
+   "q": "What is the angle between the hour and minute hand at 4:30?",
+   "a": "Angle = |30 x 4 - 5.5 x 30| = |120 - 165| = 45 degrees."
+  },
+  {
+   "c": "Common",
+   "q": "What do you know about our company?",
+   "a": "Research the company's business, products, recent news and values before the interview. Mention two facts and connect them to why you want to work there. Do not claim anything you are not sure about."
+  },
+  {
+   "c": "Common",
+   "q": "Explain your final-year project.",
+   "a": "Describe the problem, the users, your architecture and technologies, your own contribution, one technical challenge with how you solved it, and what you would improve. Practise a two-minute version."
+  },
+  {
+   "c": "Common",
+   "q": "What is your biggest achievement?",
+   "a": "Pick a real achievement with measurable results, such as winning a hackathon or finishing a project, and explain the effort and what you learned."
+  },
+  {
+   "c": "Common",
+   "q": "Why do you want to join the IT industry?",
+   "a": "Talk about your interest in solving problems with technology, a specific experience that motivated you (a project or course) and your willingness to keep learning."
+  }
+ ]
+}

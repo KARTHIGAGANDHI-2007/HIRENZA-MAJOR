@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up | HIRENZA</title>
+<meta name="description" content="HIRENZA - AI-powered learning, coding practice and placement preparation.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body >
+<div id="loader"><img src="assets/logo.svg" alt=""><div class="bar"><i></i></div></div>
+<div class="bg"><div class="bubbles"></div><canvas id="particles"></canvas></div>
+<div id="nav"></div>
+<main id="app">
+<div class="auth-wrap"><div class="glass auth-card"><h1>Create your account</h1><p class="muted">Free for students. Start tracking your progress today.</p><div id="formAlert"></div>
+<form id="registerForm" novalidate><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="100"><div class="field-error" id="nameErr"></div>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><div class="field-error" id="emailErr"></div>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password"><div class="field-error" id="pwErr"></div>
+<label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password"><div class="field-error" id="pw2Err"></div>
+<div class="actions-row"><button class="btn btn-red" type="submit" style="width:100%">Sign up</button></div></form>
+<p class="muted" style="margin-top:14px">Already registered? <a href="login.html" style="color:var(--red2)">Log in</a></p></div></div>
+</main>
+<footer>&copy; HIRENZA - original learning platform. Company guides are unofficial and not affiliated with any company.</footer>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

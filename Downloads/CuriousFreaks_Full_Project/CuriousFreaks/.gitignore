@@ -1,0 +1,10 @@
+.env
+tools/
+backend/target/
+*.class
+*.log
+.idea/
+.vscode/
+node_modules/
+.DS_Store
+Thumbs.db
